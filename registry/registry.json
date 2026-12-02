@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-inps",
   "source_repo": "dataciviclab/open-inps",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year",
     "prefix": "open-inps/"
@@ -65,7 +65,7 @@
         "inps_analisi__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-26T22:47:03.532702+00:00",
+        "at": "2026-12-02T01:09:32.075124+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -133,7 +133,7 @@
         "inps_assegno_unico__mart_au_isee"
       ],
       "last_run": {
-        "at": "2026-11-26T22:03:20.859202+00:00",
+        "at": "2026-12-02T00:31:29.390885+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -188,7 +188,7 @@
         "inps_bilancio_ce__mart_ce_confronto_fonti"
       ],
       "last_run": {
-        "at": "2026-11-26T22:07:29.173461+00:00",
+        "at": "2026-12-02T00:33:54.676369+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -285,7 +285,7 @@
         "inps_bilancio_gestionale__mart_rg_incentivi"
       ],
       "last_run": {
-        "at": "2026-11-26T22:11:32.358168+00:00",
+        "at": "2026-12-02T00:36:39.994141+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -357,7 +357,7 @@
         "inps_bilancio_missioni__mart_bilancio_confronto"
       ],
       "last_run": {
-        "at": "2026-11-26T22:15:36.928778+00:00",
+        "at": "2026-12-02T00:39:22.882091+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -428,7 +428,7 @@
         "inps_cig__mart_cig_mensile"
       ],
       "last_run": {
-        "at": "2026-11-26T22:17:52.673126+00:00",
+        "at": "2026-12-02T00:40:04.851135+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -501,7 +501,7 @@
         "inps_dipendenti_pubblici__mart_dp_forma_giuridica"
       ],
       "last_run": {
-        "at": "2026-11-26T22:19:22.942453+00:00",
+        "at": "2026-12-02T00:41:20.550804+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -573,7 +573,7 @@
         "inps_dis_coll__mart_dis_coll_nazionale"
       ],
       "last_run": {
-        "at": "2026-11-26T22:19:52.535262+00:00",
+        "at": "2026-12-02T00:42:11.017082+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -662,7 +662,7 @@
         "inps_flussi_settore__mart_flussi_settore_regione"
       ],
       "last_run": {
-        "at": "2026-11-26T22:21:03.464526+00:00",
+        "at": "2026-12-02T00:43:03.645875+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -748,7 +748,7 @@
         "inps_invalidi_civili__mart_invalidi_serie"
       ],
       "last_run": {
-        "at": "2026-11-26T22:24:56.969326+00:00",
+        "at": "2026-12-02T00:45:46.717939+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -844,7 +844,7 @@
         "inps_lavoratori_pubblici__mart_lavoratori_pa_regione"
       ],
       "last_run": {
-        "at": "2026-11-26T22:25:34.189584+00:00",
+        "at": "2026-12-02T00:46:38.605924+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -935,7 +935,7 @@
         "inps_lavoratori_redditi__mart_lavoratori_redditi_cittadinanza"
       ],
       "last_run": {
-        "at": "2026-11-26T22:26:44.597609+00:00",
+        "at": "2026-12-02T00:47:49.189462+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1010,7 +1010,7 @@
         "inps_naspi__mart_naspi_durata"
       ],
       "last_run": {
-        "at": "2026-11-26T22:27:33.084524+00:00",
+        "at": "2026-12-02T00:48:55.176989+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1101,7 +1101,7 @@
         "inps_pensionamento_flussi__mart_pensionamento_categoria"
       ],
       "last_run": {
-        "at": "2026-11-26T22:28:17.099718+00:00",
+        "at": "2026-12-02T00:49:09.286629+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1169,7 +1169,7 @@
         "inps_pensioni_liquidate__mart_liquidate_regione"
       ],
       "last_run": {
-        "at": "2026-11-26T22:30:28.069426+00:00",
+        "at": "2026-12-02T00:51:29.813716+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1253,7 +1253,7 @@
         "inps_pensioni_serie__mart_pensioni_serie_regione"
       ],
       "last_run": {
-        "at": "2026-11-26T22:30:40.988951+00:00",
+        "at": "2026-12-02T00:51:55.466119+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1332,7 +1332,7 @@
         "inps_pensioni_vigenti__mart_vigenti_regione"
       ],
       "last_run": {
-        "at": "2026-11-26T22:31:34.070178+00:00",
+        "at": "2026-12-02T00:53:16.288125+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1407,7 +1407,7 @@
         "inps_rapporti_cessazioni__mart_cessazioni_motivo"
       ],
       "last_run": {
-        "at": "2026-11-26T22:32:15.970344+00:00",
+        "at": "2026-12-02T00:53:53.554373+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1482,7 +1482,7 @@
         "inps_rapporti_lavoro__mart_rapporti_eta"
       ],
       "last_run": {
-        "at": "2026-11-26T22:35:43.302834+00:00",
+        "at": "2026-12-02T00:57:53.260073+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1568,7 +1568,7 @@
         "inps_rdc_pdc__mart_rdc_pdc_fragili"
       ],
       "last_run": {
-        "at": "2026-11-26T22:36:23.707300+00:00",
+        "at": "2026-12-02T00:58:31.910413+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1673,7 +1673,7 @@
         "inps_retribuzioni__mart_retribuzioni_settore"
       ],
       "last_run": {
-        "at": "2026-11-26T22:36:43.906218+00:00",
+        "at": "2026-12-02T00:58:53.691599+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
