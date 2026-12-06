@@ -26,6 +26,8 @@ dev = [
 ]
 pipeline = [
     "dataciviclab-toolkit @ git+https://github.com/dataciviclab/toolkit.git",
+    # Importato direttamente da scripts/common.py (HttpClient), non solo via toolkit.
+    "lab-connectors @ git+https://github.com/dataciviclab/lab-connectors.git",
 ]
 dashboard = [
     "streamlit>=1.61",

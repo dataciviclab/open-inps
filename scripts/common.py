@@ -2,6 +2,10 @@
 
 Backend SAS: JSON senza spazi (separators=(',',':')).
 Endpoint: https://servizi2.inps.it/servizi/osservatoristatistici/api/
+
+Il trasporto è `lab_connectors.http.HttpClient` (retry/SSL/proxy condivisi del
+Lab); qui restano solo la classificazione transient/fatal e il retry con
+backoff che il backend SAS richiede.
 """
 
 import csv
@@ -10,10 +14,9 @@ import json
 import logging
 import sys
 import time
-from http.client import HTTPException, IncompleteRead
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+
+from lab_connectors.http import HttpClient
 
 logger = logging.getLogger("inps.api")
 
@@ -26,52 +29,54 @@ API_BACKOFF_SECONDS = 2.0
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) DataCivicLab/1.0"
 
 
+def _new_client(timeout: int) -> HttpClient:
+    """Client per una singola POST.
+
+    ``max_retries=1``: il retry con backoff resta in ``api_post``, che sa anche
+    ritentare una risposta HTTP 200 con JSON troncato (il guasto tipico del
+    backend SAS), cosa che HttpClient non può distinguere.
+    """
+    return HttpClient(timeout=timeout, max_retries=1, user_agent=USER_AGENT)
+
+
 def _post_once(url: str, data: bytes, timeout: int) -> tuple[str, object]:
     """Una singola POST. Ritorna ``("ok", dict)`` o ``(esito, messaggio)``.
 
     ``esito`` vale ``"transient"`` per i guasti che ha senso ritentare
     (troncamento, timeout, connessione, HTTP 5xx) e ``"fatal"`` per quelli
-    che non cambierebbero con un altro tentativo (HTTP 4xx).
+    che non cambierebbero con un altro tentativo (HTTP 4xx, tranne 429).
     """
-    req = Request(url, data=data, method="POST")
-    req.add_header("Content-Type", "application/json")
-    req.add_header("User-Agent", USER_AGENT)
-    try:
-        with urlopen(req, timeout=timeout) as resp:
-            try:
-                raw = resp.read()
-            except IncompleteRead as e:
-                return (
-                    "transient",
-                    f"Response incompleta ({len(e.partial)} bytes): IncompleteRead. "
-                    "Il backend ha troncato la risposta.",
-                )
-            try:
-                raw = gzip.decompress(raw)
-            except Exception:
-                pass
-            try:
-                return "ok", json.loads(raw.decode("utf-8"))
-            except json.JSONDecodeError as e:
-                return (
-                    "transient",
-                    f"JSON non valido ({len(raw)} bytes): {e}. "
-                    "Probabile response troncata dal backend.",
-                )
-    except HTTPError as e:
+    result = _new_client(timeout).post(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json"},
+    )
+
+    response = result.response
+    if response is None:
+        # Connessione chiusa, reset, timeout, response troncata a metà:
+        # HttpClient li espone come err invece di sollevarli.
+        err = result.err
+        return "transient", f"Connessione interrotta ({type(err).__name__}): {err}"
+
+    status = response.status_code
+    if status >= 400:
         # 429 è un 4xx ma transitorio: è il rate-limit del backend.
-        esito = "transient" if e.code >= 500 or e.code == 429 else "fatal"
-        return esito, f"HTTP {e.code}: {e.reason}"
-    except (HTTPException, ConnectionResetError) as e:
-        # Il backend chiude la connessione durante la request o a metà
-        # risposta: RemoteDisconnected è un ConnectionResetError, gli altri
-        # guasti del protocollo sono HTTPException. IncompleteRead è già
-        # gestito sopra, con il conteggio dei byte ricevuti.
-        return "transient", f"Connessione interrotta ({type(e).__name__}): {e}"
-    except URLError as e:
-        return "transient", str(e)
-    except TimeoutError as e:
-        return "transient", f"Timeout: {e}"
+        esito = "transient" if status >= 500 or status == 429 else "fatal"
+        return esito, f"HTTP {status}: {getattr(response, 'reason', '')}"
+
+    raw = response.content
+    try:
+        raw = gzip.decompress(raw)
+    except Exception:
+        pass
+    try:
+        return "ok", json.loads(raw.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        return (
+            "transient",
+            f"JSON non valido ({len(raw)} bytes): {e}. Probabile response troncata dal backend.",
+        )
 
 
 def api_post(endpoint: str, payload: dict, timeout: int = 60, retries: int = API_RETRIES) -> dict:
@@ -95,7 +100,10 @@ def api_post(endpoint: str, payload: dict, timeout: int = 60, retries: int = API
             # un singolo errore e non si sa che i tentativi sono stati fatti.
             logger.warning(
                 "API INPS: tentativo %s/%s fallito (%s), riprovo tra %ss",
-                tentativo, retries, messaggio, API_BACKOFF_SECONDS * tentativo,
+                tentativo,
+                retries,
+                messaggio,
+                API_BACKOFF_SECONDS * tentativo,
             )
             time.sleep(API_BACKOFF_SECONDS * tentativo)
     return {"error": messaggio}

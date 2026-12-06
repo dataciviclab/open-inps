@@ -5,26 +5,41 @@ chiude la connessione. Sono guasti transitori, non errori di query: il 1/11/2026
 la pipeline è caduta su ``inps_pensionamento_flussi`` dopo 24.828 byte parziali,
 mentre lo stesso payload oggi risponde. ``api_post`` deve ritentare da sola e
 restituire ``{"error": ...}`` solo quando i tentativi sono esauriti.
+
+Il trasporto è ``lab_connectors.http.HttpClient``: questi test sostituiscono il
+client con ``FakeHttpClient`` e verificano la classificazione transient/fatal,
+che resta responsabilità dell'adapter.
 """
+
 from __future__ import annotations
 
+import gzip
 import sys
 from http.client import IncompleteRead, RemoteDisconnected
 from pathlib import Path
-from typing import Self
-from urllib.error import HTTPError
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import common
+from lab_connectors.http import HttpResult
+from lab_connectors.testing import FakeHttpClient, fake_response
+
+URL = f"{common.API_BASE}/getDatiOsservatorio/"
 
 
 @pytest.fixture(autouse=True)
 def _no_sleep(monkeypatch):
     """Il backoff non deve allungare i test."""
     monkeypatch.setattr(common.time, "sleep", lambda _seconds: None)
+
+
+def _client_con(result: HttpResult, monkeypatch) -> FakeHttpClient:
+    fake = FakeHttpClient()
+    fake.responses[URL] = result
+    monkeypatch.setattr(common, "_new_client", lambda _timeout: fake)
+    return fake
 
 
 def test_guasto_transitorio_viene_ritentato(monkeypatch):
@@ -79,31 +94,12 @@ def test_errore_fatale_non_viene_ritentato(monkeypatch):
 )
 def test_classificazione_http(monkeypatch, codice, esito_atteso):
     """5xx e 429 meritano un altro tentativo, gli altri 4xx no."""
+    _client_con(HttpResult(response=fake_response(codice, text="errore"), err=None), monkeypatch)
 
-    def fake_urlopen(*_args, **_kwargs):
-        raise HTTPError("https://example.invalid", codice, "reason", {}, None)
-
-    monkeypatch.setattr(common, "urlopen", fake_urlopen)
-
-    esito, _messaggio = common._post_once("https://example.invalid", b"{}", 5)
+    esito, messaggio = common._post_once(URL, b"{}", 5)
 
     assert esito == esito_atteso
-
-
-class _RispostaCheCade:
-    """Risposta HTTP il cui ``read()`` muore a metà, come il backend SAS."""
-
-    def __init__(self, eccezione: BaseException) -> None:
-        self._eccezione = eccezione
-
-    def __enter__(self) -> Self:
-        return self
-
-    def __exit__(self, *_args: object) -> bool:
-        return False
-
-    def read(self) -> bytes:
-        raise self._eccezione
+    assert f"HTTP {codice}" in messaggio
 
 
 @pytest.mark.parametrize(
@@ -115,46 +111,81 @@ class _RispostaCheCade:
     ],
 )
 def test_connessione_che_cade_e_transitoria(monkeypatch, eccezione):
-    """Il backend che chiude la connessione è un guasto ritentabile.
+    """Il backend che chiude la connessione è un guasto ritentabile."""
+    _client_con(HttpResult(response=None, err=eccezione), monkeypatch)
 
-    Prima questi casi risalivano come traceback: ``IncompleteRead`` era
-    gestito, i reset a metà lettura no, perché non sono ``URLError``.
-    """
-    monkeypatch.setattr(
-        common, "urlopen", lambda *_a, **_k: _RispostaCheCade(eccezione)
-    )
-
-    esito, messaggio = common._post_once("https://example.invalid", b"{}", 5)
+    esito, messaggio = common._post_once(URL, b"{}", 5)
 
     assert esito == "transient"
     assert messaggio
+
+
+class _Risposta:
+    """Response-like minima: HttpClient espone solo status/reason/content."""
+
+    def __init__(self, content: bytes, status_code: int = 200, reason: str = "OK") -> None:
+        self.content = content
+        self.status_code = status_code
+        self.reason = reason
+
+
+def test_risposta_gzip_viene_decompressa(monkeypatch):
+    payload = b'{"row_id": 9, "values": []}'
+    _client_con(
+        HttpResult(response=_Risposta(gzip.compress(payload)), err=None),
+        monkeypatch,
+    )
+
+    esito, valore = common._post_once(URL, b"{}", 5)
+
+    assert esito == "ok"
+    assert valore == {"row_id": 9, "values": []}
+
+
+def test_json_troncato_e_transitorio(monkeypatch):
+    """HTTP 200 con JSON incompleto è il guasto tipico del backend SAS."""
+    _client_con(HttpResult(response=fake_response(200, text='{"values": ['), err=None), monkeypatch)
+
+    esito, messaggio = common._post_once(URL, b"{}", 5)
+
+    assert esito == "transient"
+    assert "JSON non valido" in messaggio
 
 
 def test_api_post_ritenta_dopo_un_reset(monkeypatch):
     """Fine a fine: il reset consuma un tentativo, il secondo passa."""
     chiamate = []
 
-    class _Ok:
-        def __enter__(self) -> Self:
-            return self
-
-        def __exit__(self, *_args: object) -> bool:
-            return False
-
-        def read(self) -> bytes:
-            return b'{"row_id": 7}'
-
-    def fake_urlopen(*_args, **_kwargs):
+    def fake_new_client(_timeout):
         chiamate.append(1)
+        fake = FakeHttpClient()
         if len(chiamate) == 1:
-            return _RispostaCheCade(
-                RemoteDisconnected("Remote end closed connection without response")
+            fake.responses[URL] = HttpResult(
+                response=None,
+                err=RemoteDisconnected("Remote end closed connection without response"),
             )
-        return _Ok()
+        else:
+            fake.responses[URL] = HttpResult(
+                response=fake_response(200, text='{"row_id": 7}'),
+                err=None,
+            )
+        return fake
 
-    monkeypatch.setattr(common, "urlopen", fake_urlopen)
+    monkeypatch.setattr(common, "_new_client", fake_new_client)
 
     risultato = common.api_post("getDatiOsservatorio", {"id_osservatorio": "475"})
 
     assert risultato == {"row_id": 7}
     assert len(chiamate) == 2
+
+
+def test_post_invia_content_type_json(monkeypatch):
+    fake = _client_con(
+        HttpResult(response=fake_response(200, text="{}"), err=None),
+        monkeypatch,
+    )
+
+    common._post_once(URL, b'{"id_osservatorio":"475"}', 5)
+
+    assert fake.requests[0][2]["headers"]["Content-Type"] == "application/json"
+    assert fake.requests[0][2]["data"] == b'{"id_osservatorio":"475"}'
