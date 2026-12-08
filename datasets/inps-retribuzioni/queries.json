@@ -1,0 +1,635 @@
+[
+  {
+    "name": "anno_sesso_regione",
+    "observatory_id": "347",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Sesso",
+            "label": "Sesso",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Regione",
+            "label": "Regione",
+            "order": 3,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "347"
+    }
+  },
+  {
+    "name": "anno_settore",
+    "observatory_id": "347",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": false,
+      "totalColumn": false,
+      "subtotalRow": false,
+      "subtotalColumn": false,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "ramo",
+            "label": "Sezione ATECO 2007",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "347"
+    }
+  },
+  {
+    "name": "anno_sesso_regione",
+    "observatory_id": "492",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Sesso",
+            "label": "Sesso",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Regione",
+            "label": "Regione",
+            "order": 3,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "492"
+    }
+  },
+  {
+    "name": "anno_settore",
+    "observatory_id": "492",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": false,
+      "totalColumn": false,
+      "subtotalRow": false,
+      "subtotalColumn": false,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "ramo",
+            "label": "Sezione ATECO 2007",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "492"
+    }
+  },
+  {
+    "name": "anno_sesso_eta",
+    "observatory_id": "492",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Sesso",
+            "label": "Sesso",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [
+          {
+            "id": "CLASSI DI ETA",
+            "label": "CLASSI DI ETA",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "492"
+    }
+  },
+  {
+    "name": "anno_sesso_regione",
+    "observatory_id": "525",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Sesso",
+            "label": "Sesso",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Regione",
+            "label": "Regione",
+            "order": 3,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2025
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "525"
+    }
+  },
+  {
+    "name": "anno_settore",
+    "observatory_id": "525",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": false,
+      "totalColumn": false,
+      "subtotalRow": false,
+      "subtotalColumn": false,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "ramo",
+            "label": "Sezione ATECO 2007",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2025
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "525"
+    }
+  },
+  {
+    "name": "anno_sesso_eta",
+    "observatory_id": "525",
+    "payload": {
+      "id_osservatorio": "{obs}",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno",
+            "label": "Anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Sesso",
+            "label": "Sesso",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [
+          {
+            "id": "CLASSI DI ETA",
+            "label": "CLASSI DI ETA",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "measures": [
+          {
+            "id": "lav_annoSUM",
+            "label": "lav_annoSUM",
+            "order": 1
+          },
+          {
+            "id": "RRSUM",
+            "label": "RRSUM",
+            "order": 2
+          },
+          {
+            "id": "s_retrSUM",
+            "label": "s_retrSUM",
+            "order": 3
+          },
+          {
+            "id": "UU_TOTSUM",
+            "label": "UU_TOTSUM",
+            "order": 4
+          },
+          {
+            "id": "GGSUM",
+            "label": "GGSUM",
+            "order": 5
+          }
+        ],
+        "filters": []
+      }
+    },
+    "years": [
+      2025
+    ],
+    "year_filter": {
+      "id": "acomp",
+      "label": "Anno"
+    },
+    "extra": {
+      "fonte": "525"
+    }
+  }
+]
