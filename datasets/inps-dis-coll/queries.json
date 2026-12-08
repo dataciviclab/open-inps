@@ -1,0 +1,122 @@
+[
+  {
+    "name": "anno_sesso",
+    "observatory_id": "397",
+    "payload": {
+      "id_osservatorio": "397",
+      "language": "",
+      "totalRow": false,
+      "totalColumn": false,
+      "subtotalRow": false,
+      "subtotalColumn": false,
+      "selections": {
+        "rows": [
+          {
+            "id": "anno",
+            "label": "anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "sesso",
+            "label": "sesso",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "_FREQ_SUM",
+            "label": "_FREQ_SUM",
+            "order": 1
+          },
+          {
+            "id": "SGGTEORICISUM",
+            "label": "SGGTEORICISUM",
+            "order": 2
+          },
+          {
+            "id": "SGG_PAGSUM",
+            "label": "SGG_PAGSUM",
+            "order": 3
+          },
+          {
+            "id": "STOT_PAGSUM",
+            "label": "STOT_PAGSUM",
+            "order": 4
+          }
+        ],
+        "filters": []
+      }
+    },
+    "extra": {
+      "tipo_dato": "beneficiari",
+      "obs": "397"
+    }
+  },
+  {
+    "name": "anno_sesso",
+    "observatory_id": "398",
+    "payload": {
+      "id_osservatorio": "398",
+      "language": "",
+      "totalRow": false,
+      "totalColumn": false,
+      "subtotalRow": false,
+      "subtotalColumn": false,
+      "selections": {
+        "rows": [
+          {
+            "id": "anno",
+            "label": "anno",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "sesso",
+            "label": "sesso",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [],
+        "measures": [
+          {
+            "id": "_FREQ_SUM",
+            "label": "_FREQ_SUM",
+            "order": 1
+          },
+          {
+            "id": "SGGTEORICISUM",
+            "label": "SGGTEORICISUM",
+            "order": 2
+          },
+          {
+            "id": "SGG_PAGSUM",
+            "label": "SGG_PAGSUM",
+            "order": 3
+          },
+          {
+            "id": "STOT_PAGSUM",
+            "label": "STOT_PAGSUM",
+            "order": 4
+          }
+        ],
+        "filters": []
+      }
+    },
+    "extra": {
+      "tipo_dato": "trattamenti",
+      "obs": "398"
+    }
+  }
+]

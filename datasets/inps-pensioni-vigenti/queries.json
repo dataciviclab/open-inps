@@ -1,0 +1,172 @@
+[
+  {
+    "name": "anno_sesso_importo",
+    "observatory_id": "378",
+    "payload": {
+      "id_osservatorio": "378",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno-",
+            "label": "Anno-",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Sesso-",
+            "label": "Sesso-",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [
+          {
+            "id": "Classi di importo",
+            "label": "Classi di importo",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "measures": [
+          {
+            "id": "_FREQ_SUM",
+            "label": "_FREQ_SUM",
+            "order": 1
+          },
+          {
+            "id": "tot_impSUM",
+            "label": "tot_impSUM",
+            "order": 2
+          },
+          {
+            "id": "Importo medio mensile",
+            "label": "Importo medio mensile",
+            "order": 3
+          }
+        ],
+        "filters": []
+      }
+    }
+  },
+  {
+    "name": "anno_sesso_eta",
+    "observatory_id": "378",
+    "payload": {
+      "id_osservatorio": "378",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno-",
+            "label": "Anno-",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Sesso-",
+            "label": "Sesso-",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [
+          {
+            "id": "Classi di età",
+            "label": "Classi di età",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "measures": [
+          {
+            "id": "_FREQ_SUM",
+            "label": "_FREQ_SUM",
+            "order": 1
+          },
+          {
+            "id": "Importo medio mensile",
+            "label": "Importo medio mensile",
+            "order": 2
+          }
+        ],
+        "filters": []
+      }
+    }
+  },
+  {
+    "name": "anno_regione",
+    "observatory_id": "378",
+    "payload": {
+      "id_osservatorio": "378",
+      "language": "",
+      "totalRow": true,
+      "totalColumn": true,
+      "subtotalRow": true,
+      "subtotalColumn": true,
+      "selections": {
+        "rows": [
+          {
+            "id": "Anno-",
+            "label": "Anno-",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          },
+          {
+            "id": "Regione",
+            "label": "Regione",
+            "order": 2,
+            "expand": "",
+            "hide": false,
+            "aggregate": false
+          }
+        ],
+        "cols": [
+          {
+            "id": "Sesso-",
+            "label": "Sesso-",
+            "order": 1,
+            "expand": "",
+            "hide": false,
+            "aggregate": true
+          }
+        ],
+        "measures": [
+          {
+            "id": "_FREQ_SUM",
+            "label": "_FREQ_SUM",
+            "order": 1
+          },
+          {
+            "id": "Importo medio mensile",
+            "label": "Importo medio mensile",
+            "order": 2
+          }
+        ],
+        "filters": []
+      }
+    }
+  }
+]

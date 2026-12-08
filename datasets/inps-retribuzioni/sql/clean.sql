@@ -29,6 +29,15 @@ WITH raw AS (
         remove_dot_thousands(UU_TOTSUM) AS settimane_utili,
         remove_dot_thousands(GGSUM) AS giornate_retribuite
     FROM raw_input
+    -- Lo script scartava le righe di totale settore (label vuota o "totale"):
+    -- non sono osservazioni e cast_int(anno) produrrebbe NULL.
+    WHERE NOT (
+        normalize_string(dimensione) = 'anno_settore'
+        AND coalesce(
+            lower(normalize_string(COALESCE("Sezione ATECO 2007", "Sezione ATECO 2025"))),
+            ''
+        ) IN ('', 'totale')
+    )
 ),
 mapping(pattern, codice, nome, priorita) AS (
     SELECT * FROM (VALUES

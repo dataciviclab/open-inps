@@ -16,10 +16,11 @@ raw:
   output_policy: overwrite
   sources:
     - name: "inps_retribuzioni"
-      type: "script"
+      type: "inps"
       args:
-        command: "python3 extract.py raw.csv"
-        output: "raw.csv"
+        queries_file: "queries.json"
+        filename: "raw_input.csv"
+        on_error: "skip"
       client:
         timeout: 900
       primary: true
