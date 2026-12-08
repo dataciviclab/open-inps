@@ -53,6 +53,11 @@
             "id": "Importo medio mensile",
             "label": "Importo medio mensile",
             "order": 3
+          },
+          {
+            "id": "Età media",
+            "label": "Età media",
+            "order": 4
           }
         ],
         "filters": []
@@ -163,6 +168,11 @@
             "id": "Importo medio mensile",
             "label": "Importo medio mensile",
             "order": 2
+          },
+          {
+            "id": "Età media",
+            "label": "Età media",
+            "order": 3
           }
         ],
         "filters": []
