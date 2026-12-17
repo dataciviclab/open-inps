@@ -5,10 +5,10 @@
 
 WITH
 
--- === PENSIONI VIGENTI (stock, 2022+) — raw_input ===
+-- === PENSIONI VIGENTI (stock, 2022+) — support.pensioni_vigenti ===
 pensioni_vigenti_naz AS (
     SELECT anno, sesso, SUM(n_pensioni) AS valore
-    FROM raw_input
+    FROM read_parquet('{support.pensioni_vigenti.clean}')
     WHERE dimensione = 'anno_sesso_importo'
       AND sesso IN ('Maschi', 'Femmine')
       AND (classe_importo IS NULL OR classe_importo NOT LIKE '%Totale%')
@@ -16,7 +16,7 @@ pensioni_vigenti_naz AS (
 ),
 pensioni_vigenti_reg AS (
     SELECT anno, sesso, regione, SUM(n_pensioni) AS valore
-    FROM raw_input
+    FROM read_parquet('{support.pensioni_vigenti.clean}')
     WHERE dimensione = 'anno_regione'
       AND sesso IN ('Maschi', 'Femmine')
       AND (regione IS NULL OR regione NOT LIKE '%Totale%')

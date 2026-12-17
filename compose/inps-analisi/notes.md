@@ -2,7 +2,7 @@
 
 ## Fonte
 
-- Compose multi-dataset: clean `inps_pensioni_vigenti` come raw locale + 14 dataset di supporto (pensioni liquidate/serie, retribuzioni, rapporti lavoro/cessazioni, pensionamento, lavoratori PA/redditi, NASpI, DIS-COLL, CIG, Assegno Unico, RdC/PdC, dipendenti pubblici). Unifica 14 metriche nazionali e territoriali.
+- Compose multi-dataset: 15 dataset di supporto (`pensioni_vigenti`, pensioni liquidate/serie, retribuzioni, rapporti lavoro/cessazioni, pensionamento, lavoratori PA/redditi, NASpI, DIS-COLL, CIG, Assegno Unico, RdC/PdC, dipendenti pubblici), tutti letti come support dataset. Unifica 14 metriche nazionali e territoriali.
 
 ## Struttura
 
@@ -21,7 +21,7 @@
 
 ## Cautele
 
-- Compose da eseguire dopo i dataset singoli (`make run` poi `make compose`).
+- Compose da eseguire dopo i dataset singoli (`make run` poi `make compose`); su un runner senza `out/` i 15 support dataset vengono materializzati automaticamente se mancanti.
 - Non sommare metriche con definizioni diverse (es. pensioni liquidate per anno vs flussi per decorrenza trimestrale) e non confrontare anni parziali 2025-2026 con anni completi.
 - `indice_genere` in `mart_nazionale` è il rapporto Femmine/Maschi × 100 calcolato per anno e metrica (stesso valore sulle righe di quella metrica; NULL per le metriche con solo `Totale`).
 - `share_pct` in `mart_lifecycle` è la quota percentuale del valore sul totale della metrica nello stesso anno.
