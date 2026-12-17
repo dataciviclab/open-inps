@@ -5,7 +5,7 @@ dataset:
   name: "inps_pensioni_vigenti"
   source_id: "inps"
   tags: [pensioni, inps, previdenza, welfare]
-  category: pensioni
+  category: welfare-lavoro
   description: "Stock di pensioni INPS in pagamento, per sesso, classe importo, eta e regione."
   years: [2026]
   time_coverage:
@@ -33,9 +33,21 @@ clean:
     encoding: "utf-8"
     decimal: ","
     thousands: "."
-  required_columns: [anno, sesso, n_pensioni]
+  required_columns:
+    - anno
+    - dimensione
+    - sesso
+    - classe_importo
+    - classe_eta
+    - regione
+    - n_pensioni
+    - importo_totale_eur
+    - importo_medio_mensile_eur
+    - eta_media
   validate:
     min_rows: 100
+    not_null: [anno, dimensione, sesso]
+    primary_key: [anno, dimensione, sesso, classe_importo, classe_eta, regione]
 
 mart:
   tables:
@@ -45,13 +57,26 @@ mart:
       sql: "sql/mart_eta.sql"
     - name: "mart_vigenti_regione"
       sql: "sql/mart_regione.sql"
-  required_tables: [mart_vigenti_importo, mart_vigenti_eta, mart_vigenti_regione]
+  required_tables:
+    - mart_vigenti_importo
+    - mart_vigenti_eta
+    - mart_vigenti_regione
   validate:
     table_rules:
       mart_vigenti_importo:
         min_rows: 10
+        required_columns: [anno, sesso, chiave, n_pensioni, importo_totale_eur, importo_medio_mensile_eur]
+        primary_key: [anno, sesso, chiave]
+        not_null: [anno, sesso, chiave]
+      mart_vigenti_eta:
+        required_columns: [anno, sesso, chiave, n_pensioni, importo_medio_mensile_eur]
+        primary_key: [anno, sesso, chiave]
+        not_null: [anno, sesso, chiave]
       mart_vigenti_regione:
         min_rows: 10
+        required_columns: [anno, sesso, chiave, n_pensioni, importo_medio_mensile_eur]
+        primary_key: [anno, sesso, chiave]
+        not_null: [anno, sesso, chiave]
 
 validation:
   fail_on_error: true

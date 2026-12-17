@@ -5,7 +5,7 @@ dataset:
   name: "inps_dipendenti_pubblici"
   source_id: "inps"
   tags: [lavoro, inps, pubblico, dipendenti-pubblici]
-  category: lavoro
+  category: welfare-lavoro
   description: "Dipendenti pubblici: enti, retribuzioni e giornate lavorate per regione e forma giuridica (2022-2026)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,19 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, n_enti]
+  required_columns:
+    - anno
+    - dimensione
+    - regione
+    - tipo_ente
+    - forma_giuridica
+    - n_enti
+    - giorni_totali
+    - retribuzione_totale
   validate:
     min_rows: 50
+    not_null: [anno, dimensione]
+    primary_key: [anno, dimensione, regione, tipo_ente, forma_giuridica, n_enti]
 
 mart:
   tables:
@@ -41,11 +51,20 @@ mart:
       sql: "sql/mart_regione.sql"
     - name: "mart_dp_forma_giuridica"
       sql: "sql/mart_forma_giuridica.sql"
-  required_tables: [mart_dp_regione]
+  required_tables:
+    - mart_dp_regione
+    - mart_dp_forma_giuridica
   validate:
     table_rules:
       mart_dp_regione:
         min_rows: 50
+        required_columns: [anno, regione, tipo_ente, n_enti, giorni_totali, retribuzione_totale]
+        primary_key: [anno, regione, tipo_ente]
+        not_null: [anno, regione, tipo_ente]
+      mart_dp_forma_giuridica:
+        required_columns: [anno, forma_giuridica, n_enti, retribuzione_totale]
+        primary_key: [anno, forma_giuridica, n_enti, retribuzione_totale]
+        not_null: [anno, forma_giuridica]
 
 validation:
   fail_on_error: true

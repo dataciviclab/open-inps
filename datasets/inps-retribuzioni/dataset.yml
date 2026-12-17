@@ -5,7 +5,7 @@ dataset:
   name: "inps_retribuzioni"
   source_id: "inps"
   tags: [lavoro, inps, retribuzioni, redditi, privato]
-  category: lavoro
+  category: welfare-lavoro
   description: "Retribuzioni, settimane e giornate del lavoro privato per regione, età e sezione ATECO (2007 fino al 2024, ATECO 2025 dal 2025; obs 347+492+525)."
   years: [2026]
   time_coverage:
@@ -32,13 +32,27 @@ clean:
     header: true
     encoding: "utf-8"
   required_columns:
-    [anno, sesso, n_lavoratori, retribuzione_totale, settimane_retribuite, settimane_utili]
+    - anno
+    - fonte
+    - dimensione
+    - sesso
+    - regione
+    - classe_eta
+    - settore_label
+    - settore_codice
+    - settore_nace
+    - n_lavoratori
+    - retribuzione_totale
+    - settimane_retribuite
+    - settimane_utili
+    - giornate_retribuite
   validate:
-    not_null: [anno, n_lavoratori, retribuzione_totale]
     min_rows: 100
     ranges:
       n_lavoratori: {min: 0}
       retribuzione_totale: {min: 0}
+    not_null: [anno, n_lavoratori, retribuzione_totale, fonte, dimensione]
+    primary_key: [anno, fonte, dimensione, sesso, regione, classe_eta, settore_label]
 
 mart:
   tables:
@@ -48,7 +62,10 @@ mart:
       sql: "sql/mart_eta.sql"
     - name: "mart_retribuzioni_settore"
       sql: "sql/mart_settore.sql"
-  required_tables: [mart_retribuzioni_regione, mart_retribuzioni_settore]
+  required_tables:
+    - mart_retribuzioni_regione
+    - mart_retribuzioni_eta
+    - mart_retribuzioni_settore
   validate:
     table_rules:
       mart_retribuzioni_regione:
@@ -56,16 +73,25 @@ mart:
         ranges:
           retribuzione_media: {min: 1000, max: 200000}
           retribuzione_media_settimana: {min: 1, max: 5000}
+        required_columns: [anno, fonte, sesso, regione, n_lavoratori, retribuzione_totale, settimane_retribuite, settimane_utili, giornate_retribuite, retribuzione_media, retribuzione_media_settimana]
+        primary_key: [anno, fonte, sesso, regione]
+        not_null: [anno, fonte, sesso, regione]
       mart_retribuzioni_eta:
         min_rows: 10
         ranges:
           retribuzione_media: {min: 1000, max: 200000}
           retribuzione_media_settimana: {min: 1, max: 5000}
+        required_columns: [anno, fonte, sesso, classe_eta, n_lavoratori, retribuzione_totale, settimane_retribuite, settimane_utili, giornate_retribuite, retribuzione_media, retribuzione_media_settimana]
+        primary_key: [anno, fonte, sesso, classe_eta]
+        not_null: [anno, fonte, sesso, classe_eta]
       mart_retribuzioni_settore:
         min_rows: 100
         ranges:
           retribuzione_media: {min: 1000, max: 200000}
           retribuzione_media_settimana: {min: 1, max: 5000}
+        required_columns: [anno, fonte, settore_codice, settore_nace, settore_label, n_lavoratori, retribuzione_totale, settimane_retribuite, settimane_utili, giornate_retribuite, retribuzione_media, retribuzione_media_settimana]
+        primary_key: [anno, fonte, settore_codice, settore_nace, settore_label]
+        not_null: [anno, fonte, settore_codice, settore_nace, settore_label]
 
 validation:
   fail_on_error: true

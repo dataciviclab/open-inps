@@ -5,7 +5,7 @@ dataset:
   name: "inps_bilancio_missioni"
   source_id: "inps"
   tags: [bilancio, inps, spesa-pubblica, cofog, missioni, welfare]
-  category: bilancio
+  category: finanza-pubblica
   description: "Bilancio INPS per Missioni/Programmi/COFOG (CKAN 2023-2024, con comparative 2022): spesa per competenza e cassa."
   years: [2026]
   time_coverage:
@@ -41,9 +41,18 @@ clean:
     encoding: "cp1252"
     delim: ";"
     decimal: ","
-  required_columns: [anno, missione, competenza_eur]
+  required_columns:
+    - anno
+    - missione
+    - programma
+    - gruppo_cofog
+    - prestazione
+    - competenza_eur
+    - cassa_eur
   validate:
     min_rows: 40
+    not_null: [anno, missione, programma, gruppo_cofog, prestazione]
+    primary_key: [anno, missione, programma, gruppo_cofog, prestazione]
 
 mart:
   tables:
@@ -56,12 +65,23 @@ mart:
   required_tables:
     - mart_bilancio_missioni
     - mart_bilancio_prestazioni
+    - mart_bilancio_confronto
   validate:
     table_rules:
       mart_bilancio_missioni:
         min_rows: 10
+        required_columns: [anno, missione, competenza_eur, cassa_eur, n_voci]
+        primary_key: [anno, missione]
+        not_null: [anno, missione]
       mart_bilancio_prestazioni:
         min_rows: 40
+        required_columns: [anno, missione, programma, gruppo_cofog, prestazione, competenza_eur, cassa_eur, scarto_competenza_cassa_eur]
+        primary_key: [anno, missione, programma, gruppo_cofog, prestazione]
+        not_null: [anno, missione, programma, gruppo_cofog, prestazione]
+      mart_bilancio_confronto:
+        required_columns: [missione, anno_primo, anno_ultimo, competenza_primo_anno, competenza_ultimo_anno, variazione_assoluta_eur, variazione_pct]
+        primary_key: [missione]
+        not_null: [missione]
 
 validation:
   fail_on_error: true

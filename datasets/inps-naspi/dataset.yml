@@ -5,7 +5,7 @@ dataset:
   name: "inps_naspi"
   source_id: "inps"
   tags: [lavoro, inps, naspi, disoccupazione, politiche-passive]
-  category: lavoro
+  category: welfare-lavoro
   description: "NASpI: beneficiari e trattamenti per sesso, eta, durata, regione (obs 395+396)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,19 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, sesso, n_beneficiari]
+  required_columns:
+    - anno
+    - dimensione
+    - fonte
+    - sesso
+    - regione
+    - classe_eta
+    - durata_mesi
+    - n_beneficiari
   validate:
     min_rows: 100
+    not_null: [anno, dimensione, fonte, sesso]
+    primary_key: [anno, dimensione, fonte, sesso, regione, classe_eta, durata_mesi]
 
 mart:
   tables:
@@ -43,11 +53,25 @@ mart:
       sql: "sql/mart_eta.sql"
     - name: "mart_naspi_durata"
       sql: "sql/mart_durata.sql"
-  required_tables: [mart_naspi_regione]
+  required_tables:
+    - mart_naspi_regione
+    - mart_naspi_eta
+    - mart_naspi_durata
   validate:
     table_rules:
       mart_naspi_regione:
         min_rows: 50
+        required_columns: [anno, sesso, regione, n_beneficiari]
+        primary_key: [anno, sesso, regione]
+        not_null: [anno, sesso, regione]
+      mart_naspi_eta:
+        required_columns: [anno, sesso, classe_eta, n_beneficiari]
+        primary_key: [anno, sesso, classe_eta]
+        not_null: [anno, sesso, classe_eta]
+      mart_naspi_durata:
+        required_columns: [anno, sesso, durata_mesi, n_beneficiari]
+        primary_key: [anno, sesso, durata_mesi]
+        not_null: [anno, sesso, durata_mesi]
 
 validation:
   fail_on_error: true

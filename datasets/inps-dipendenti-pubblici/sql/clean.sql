@@ -1,7 +1,8 @@
 -- INPS Dipendenti Pubblici — CLEAN
 -- Macro toolkit: cast_int, remove_dot_thousands, normalize_string
 
-SELECT
+-- Il raw ripete alcune righe identiche (30 nello snapshot): DISTINCT le elimina.
+SELECT DISTINCT
     cast_int(anno) AS anno,
     normalize_string(dimensione) AS dimensione,
     normalize_string(Regione) AS regione,

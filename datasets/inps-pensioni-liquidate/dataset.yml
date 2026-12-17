@@ -5,7 +5,7 @@ dataset:
   name: "inps_pensioni_liquidate"
   source_id: "inps"
   tags: [pensioni, inps, previdenza, welfare]
-  category: pensioni
+  category: welfare-lavoro
   description: "Nuove pensioni INPS liquidate, per sesso, classe importo e regione."
   years: [2026]
   time_coverage:
@@ -33,9 +33,18 @@ clean:
     encoding: "utf-8"
     decimal: ","
     thousands: "."
-  required_columns: [anno, sesso, n_pensioni]
+  required_columns:
+    - anno
+    - dimensione
+    - sesso
+    - classe_importo
+    - regione
+    - n_pensioni
+    - importo_medio_mensile_eur
   validate:
     min_rows: 100
+    not_null: [anno, dimensione, sesso]
+    primary_key: [anno, dimensione, sesso, classe_importo, regione]
 
 mart:
   tables:
@@ -43,13 +52,21 @@ mart:
       sql: "sql/mart_importo.sql"
     - name: "mart_liquidate_regione"
       sql: "sql/mart_regione.sql"
-  required_tables: [mart_liquidate_importo, mart_liquidate_regione]
+  required_tables:
+    - mart_liquidate_importo
+    - mart_liquidate_regione
   validate:
     table_rules:
       mart_liquidate_importo:
         min_rows: 10
+        required_columns: [anno, sesso, chiave, n_pensioni, importo_medio_mensile_eur]
+        primary_key: [anno, sesso, chiave]
+        not_null: [anno, sesso, chiave]
       mart_liquidate_regione:
         min_rows: 10
+        required_columns: [anno, sesso, chiave, n_pensioni, importo_medio_mensile_eur]
+        primary_key: [anno, sesso, chiave]
+        not_null: [anno, sesso, chiave]
 
 validation:
   fail_on_error: true

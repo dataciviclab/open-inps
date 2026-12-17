@@ -5,7 +5,7 @@ dataset:
   name: "inps_dis_coll"
   source_id: "inps"
   tags: [welfare, inps, dis-coll, disoccupazione, parasubordinati]
-  category: welfare
+  category: welfare-lavoro
   description: "DIS-COLL nazionale per sesso: beneficiari (397) e trattamenti (398), 2020-2024. Complemento NASpI per co.co.co. Solo grana nazionale (tagli territoriali API non additivi)."
   years: [2026]
   time_coverage:
@@ -47,19 +47,33 @@ clean:
       dimensione: "VARCHAR"
       tipo_dato: "VARCHAR"
       obs: "VARCHAR"
-  required_columns: [anno, tipo_dato, n_trattamenti]
+  required_columns:
+    - anno
+    - dimensione
+    - tipo_dato
+    - sesso
+    - n_trattamenti
+    - giorni_teorici
+    - giorni_pagati
+    - importo_fonte
   validate:
     min_rows: 16
+    not_null: [dimensione, tipo_dato]
+    primary_key: [anno, dimensione, tipo_dato, sesso]
 
 mart:
   tables:
     - name: "mart_dis_coll_nazionale"
       sql: "sql/mart_nazionale.sql"
-  required_tables: [mart_dis_coll_nazionale]
+  required_tables:
+    - mart_dis_coll_nazionale
   validate:
     table_rules:
       mart_dis_coll_nazionale:
         min_rows: 16
+        required_columns: [anno, tipo_dato, sesso, n_trattamenti, giorni_teorici, giorni_pagati, importo_fonte]
+        primary_key: [anno, tipo_dato, sesso]
+        not_null: [anno, tipo_dato, sesso]
 
 validation:
   fail_on_error: true

@@ -5,7 +5,7 @@ dataset:
   name: "inps_bilancio_ce"
   source_id: "inps"
   tags: [bilancio, inps, conto-economico, entrate, spese, gias]
-  category: bilancio
+  category: finanza-pubblica
   description: "Conto Economico INPS (generale + GIAS, CKAN 2023-2024 con comparative 2022): voci di conto e importi in euro."
   years: [2026]
   time_coverage:
@@ -62,9 +62,15 @@ clean:
     header: true
     encoding: "cp1252"
     delim: ";"
-  required_columns: [anno, fonte, voce, importo_eur]
+  required_columns:
+    - anno
+    - fonte
+    - voce
+    - importo_eur
   validate:
     min_rows: 40
+    not_null: [anno, fonte, voce, importo_eur]
+    primary_key: [anno, fonte, voce, importo_eur]
 
 mart:
   tables:
@@ -77,12 +83,23 @@ mart:
   required_tables:
     - mart_ce_voci
     - mart_ce_aggregati
+    - mart_ce_confronto_fonti
   validate:
     table_rules:
       mart_ce_voci:
         min_rows: 40
+        required_columns: [anno, fonte, voce, importo_eur, importo_assoluto_eur]
+        primary_key: [anno, fonte, voce, importo_eur]
+        not_null: [anno, fonte, voce, importo_eur]
       mart_ce_aggregati:
         min_rows: 10
+        required_columns: [anno, voce, importo_eur]
+        primary_key: [anno, voce]
+        not_null: [anno, voce]
+      mart_ce_confronto_fonti:
+        required_columns: [anno, voce, importo_generale_eur, importo_gias_eur]
+        primary_key: [anno, voce, importo_generale_eur, importo_gias_eur]
+        not_null: [anno, voce]
 
 validation:
   fail_on_error: true

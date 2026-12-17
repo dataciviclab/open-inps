@@ -5,7 +5,7 @@ dataset:
   name: "inps_rapporti_lavoro"
   source_id: "inps"
   tags: [lavoro, inps, assunzioni, mercato-lavoro]
-  category: lavoro
+  category: welfare-lavoro
   description: "Nuovi rapporti di lavoro per provincia: assunzioni, cessazioni, per sesso, eta, settore, tipo contratto."
   years: [2026]
   time_coverage:
@@ -31,9 +31,19 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, sesso, n_rapporti]
+  required_columns:
+    - anno
+    - dimensione
+    - sesso
+    - tipo_rapporto
+    - regione
+    - provincia
+    - classe_eta
+    - n_rapporti
   validate:
     min_rows: 1000
+    not_null: [anno, dimensione, sesso]
+    primary_key: [anno, dimensione, sesso, tipo_rapporto, regione, provincia, classe_eta]
 
 mart:
   tables:
@@ -43,13 +53,26 @@ mart:
       sql: "sql/mart_provincia.sql"
     - name: "mart_rapporti_eta"
       sql: "sql/mart_eta.sql"
-  required_tables: [mart_rapporti_regione, mart_rapporti_provincia]
+  required_tables:
+    - mart_rapporti_regione
+    - mart_rapporti_provincia
+    - mart_rapporti_eta
   validate:
     table_rules:
       mart_rapporti_regione:
         min_rows: 100
+        required_columns: [anno, sesso, regione, tipo_rapporto, n_rapporti]
+        primary_key: [anno, sesso, regione, tipo_rapporto]
+        not_null: [anno, sesso, regione, tipo_rapporto]
       mart_rapporti_provincia:
         min_rows: 100
+        required_columns: [anno, sesso, provincia, tipo_rapporto, n_rapporti]
+        primary_key: [anno, sesso, provincia]
+        not_null: [anno, sesso, provincia]
+      mart_rapporti_eta:
+        required_columns: [anno, sesso, classe_eta, n_rapporti]
+        primary_key: [anno, sesso, classe_eta]
+        not_null: [anno, sesso, classe_eta]
 
 validation:
   fail_on_error: true

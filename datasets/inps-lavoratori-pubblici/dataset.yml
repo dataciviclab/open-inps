@@ -5,7 +5,7 @@ dataset:
   name: "inps_lavoratori_pubblici"
   source_id: "inps"
   tags: [lavoro, inps, pubblico, retribuzioni, pa]
-  category: lavoro
+  category: welfare-lavoro
   description: "Lavoratori pubblici: retribuzioni, giornate e unità per gruppo contrattuale, età, tipo contratto e regione (obs 435, 2014-2024). Nessuna dimensione genere (campo SESSO rotto sull'API)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,23 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, gruppo_contrattuale, n_lavoratori]
+  required_columns:
+    - anno
+    - dimensione
+    - gruppo_contrattuale
+    - classe_eta
+    - tipo_contratto
+    - tempo_parziale
+    - regione
+    - n_lavoratori
+    - retribuzioni_totali
+    - giornate_lavorate
+    - settimane_retribuite
+    - unita_lavorative
   validate:
     min_rows: 500
+    not_null: [dimensione]
+    primary_key: [anno, dimensione, gruppo_contrattuale, classe_eta, tipo_contratto, tempo_parziale, regione]
 
 mart:
   tables:
@@ -47,13 +61,29 @@ mart:
       sql: "sql/mart_regione.sql"
   required_tables:
     - mart_lavoratori_pa_gruppo
+    - mart_lavoratori_pa_eta
+    - mart_lavoratori_pa_tipo_contratto
     - mart_lavoratori_pa_regione
   validate:
     table_rules:
       mart_lavoratori_pa_gruppo:
         min_rows: 50
+        required_columns: [anno, gruppo_contrattuale, n_lavoratori, retribuzioni_totali, giornate_lavorate, settimane_retribuite, unita_lavorative]
+        primary_key: [anno, gruppo_contrattuale]
+        not_null: [anno, gruppo_contrattuale]
+      mart_lavoratori_pa_eta:
+        required_columns: [anno, gruppo_contrattuale, classe_eta, n_lavoratori, retribuzioni_totali, giornate_lavorate]
+        primary_key: [anno, gruppo_contrattuale, classe_eta]
+        not_null: [anno, gruppo_contrattuale, classe_eta]
+      mart_lavoratori_pa_tipo_contratto:
+        required_columns: [anno, gruppo_contrattuale, tipo_contratto, n_lavoratori, retribuzioni_totali, giornate_lavorate]
+        primary_key: [anno, gruppo_contrattuale, tipo_contratto]
+        not_null: [anno, gruppo_contrattuale, tipo_contratto]
       mart_lavoratori_pa_regione:
         min_rows: 500
+        required_columns: [anno, gruppo_contrattuale, regione, n_lavoratori, retribuzioni_totali, giornate_lavorate]
+        primary_key: [anno, gruppo_contrattuale, regione]
+        not_null: [anno, gruppo_contrattuale, regione]
 
 validation:
   fail_on_error: true
