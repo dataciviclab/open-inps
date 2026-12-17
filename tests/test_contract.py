@@ -75,10 +75,14 @@ def test_each_dataset_declares_minimum_contract(dataset_configs: list[Path]) -> 
             f"{rel}: years deve essere una lista"
         )
         assert dataset["dataset"]["years"], f"{rel}: years non deve essere vuota"
-        assert "raw" in dataset and dataset["raw"].get("sources"), f"{rel}: manca raw.sources"
-        assert dataset["raw"]["sources"][0].get("primary") is True, (
-            f"{rel}: la prima source deve essere primary"
-        )
+        raw_cfg = dataset.get("raw") or {}
+        if raw_cfg.get("enabled") is False:
+            assert not raw_cfg.get("sources"), f"{rel}: raw.enabled false non deve avere raw.sources"
+        else:
+            assert raw_cfg.get("sources"), f"{rel}: manca raw.sources"
+            assert raw_cfg["sources"][0].get("primary") is True, (
+                f"{rel}: la prima source deve essere primary"
+            )
         assert dataset["clean"]["sql"], f"{rel}: manca clean.sql"
         assert dataset["clean"].get("required_columns"), f"{rel}: manca clean.required_columns"
         assert dataset["clean"]["validate"].get("min_rows"), f"{rel}: manca clean.validate.min_rows"

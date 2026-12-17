@@ -16,16 +16,13 @@ dataset:
 # Eseguire prima: toolkit run per i dataset singoli in datasets/.
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "pensioni_vigenti"
-      type: local_file
-      args:
-        path: "../../out/data/clean/inps_pensioni_vigenti/2026/inps_pensioni_vigenti_2026_clean.parquet"
-        filename: "pensioni_vigenti.parquet"
-      primary: true
+  enabled: false
 
 support:
+  - type: dataset
+    name: pensioni_vigenti
+    config: ../../datasets/inps-pensioni-vigenti/dataset.yml
+    years: [2026]
   - type: dataset
     name: pensioni_liquidate
     config: ../../datasets/inps-pensioni-liquidate/dataset.yml
