@@ -80,12 +80,9 @@ def test_dipendenti_pubblici_clean_e_mart_normalizzati() -> None:
 def test_bilancio_ce_una_edizione_per_anno() -> None:
     clean = _clean("inps_bilancio_ce")
     with safe_connect() as con:
-        n, editioni = con.execute(
-            f"""
-            SELECT count(*), count(DISTINCT edizione)
-            FROM read_parquet('{clean}')
-            """
-        ).fetchone()
+        n = con.execute(
+            f"SELECT count(*) FROM read_parquet('{clean}')"
+        ).fetchone()[0]
         assert n == 605
         multi = con.execute(
             f"""
