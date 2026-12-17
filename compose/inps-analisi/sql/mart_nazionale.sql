@@ -26,6 +26,17 @@ SELECT
         THEN ROUND((valore - valore_prec) * 100.0 / valore_prec, 1)
         ELSE NULL
     END AS yoy_pct,
-    -- Indice genere: rapporto F/M * 100 (calcolato nella query successiva)
-    NULL AS indice_genere
+    -- Indice genere: rapporto F/M * 100 per anno e metrica (stesso valore su
+    -- tutte le righe della metrica; NULL dove mancano Maschi/Femmine).
+    CASE WHEN MAX(CASE WHEN sesso = 'Maschi' THEN valore END)
+                OVER (PARTITION BY anno, metrica) > 0
+        THEN ROUND(
+            100.0 * MAX(CASE WHEN sesso = 'Femmine' THEN valore END)
+                OVER (PARTITION BY anno, metrica)
+            / MAX(CASE WHEN sesso = 'Maschi' THEN valore END)
+                OVER (PARTITION BY anno, metrica),
+            1
+        )
+        ELSE NULL
+    END AS indice_genere
 FROM base

@@ -2,7 +2,7 @@
 """Estrae DIS-COLL — obs INPS #397 (beneficiari) + #398 (trattamenti).
 
 Disoccupazione collab.co.co: complemento a NASpI per parasubordinati.
-Copertura 2020-2024.
+Copertura 2021-2025.
 
 Limitazione API: i tagli territoriali/per età non sono additivi al
 totale nazionale (il backend SAS restituisce aggregati non coerenti

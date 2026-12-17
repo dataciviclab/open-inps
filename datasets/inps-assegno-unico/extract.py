@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Estrae Assegno Unico Universale — obs INPS #498 (figli) + #499 (nuclei), 2022-2024."""
+"""Estrae Assegno Unico Universale — obs INPS #498 (figli) + #499 (nuclei), 2022-2026."""
 
 import csv
 import sys

@@ -6,11 +6,11 @@ dataset:
   source_id: "inps"
   tags: [lavoro, inps, pubblico, dipendenti-pubblici]
   category: welfare-lavoro
-  description: "Dipendenti pubblici: enti, retribuzioni e giornate lavorate per regione e forma giuridica (2022-2026)."
+  description: "Dipendenti pubblici: enti, retribuzioni e giornate lavorate per regione e forma giuridica (2021-2025)."
   years: [2026]
   time_coverage:
-    start_year: 2022
-    end_year: 2026
+    start_year: 2021
+    end_year: 2025
 
 raw:
   output_policy: overwrite
@@ -43,7 +43,7 @@ clean:
   validate:
     min_rows: 50
     not_null: [anno, dimensione]
-    primary_key: [anno, dimensione, regione, tipo_ente, forma_giuridica, n_enti]
+    primary_key: [anno, dimensione, regione, tipo_ente, forma_giuridica]
 
 mart:
   tables:
@@ -63,7 +63,7 @@ mart:
         not_null: [anno, regione, tipo_ente]
       mart_dp_forma_giuridica:
         required_columns: [anno, forma_giuridica, n_enti, retribuzione_totale]
-        primary_key: [anno, forma_giuridica, n_enti, retribuzione_totale]
+        primary_key: [anno, forma_giuridica]
         not_null: [anno, forma_giuridica]
 
 validation:

@@ -84,7 +84,7 @@
       "category": "welfare-lavoro",
       "period": {
         "start": 2022,
-        "end": 2024
+        "end": 2026
       },
       "partitions": {
         "2026": 220
@@ -179,6 +179,16 @@
         {
           "name": "importo_eur",
           "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "edizione",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "progressivo",
+          "type": "INTEGER",
           "role": "metric"
         }
       ],
@@ -446,8 +456,8 @@
       ],
       "category": "welfare-lavoro",
       "period": {
-        "start": 2022,
-        "end": 2026
+        "start": 2021,
+        "end": 2025
       },
       "partitions": {
         "2026": 450
@@ -520,8 +530,8 @@
       ],
       "category": "welfare-lavoro",
       "period": {
-        "start": 2020,
-        "end": 2024
+        "start": 2021,
+        "end": 2025
       },
       "partitions": {
         "2026": 22
@@ -1773,9 +1783,7 @@
       "year": 2026,
       "primary_key": [
         "anno",
-        "voce",
-        "importo_generale_eur",
-        "importo_gias_eur"
+        "voce"
       ]
     },
     {
@@ -1912,9 +1920,7 @@
       "year": 2026,
       "primary_key": [
         "anno",
-        "forma_giuridica",
-        "n_enti",
-        "retribuzione_totale"
+        "forma_giuridica"
       ]
     },
     {

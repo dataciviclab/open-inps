@@ -6,11 +6,11 @@ dataset:
   source_id: "inps"
   tags: [welfare, inps, assegno-unico, famiglia]
   category: welfare-lavoro
-  description: "Assegno Unico Universale: figli e nuclei beneficiari per regione, ISEE, disabilità (2022-2024)."
+  description: "Assegno Unico Universale: figli e nuclei beneficiari per regione, ISEE, disabilità (2022-2026)."
   years: [2026]
   time_coverage:
     start_year: 2022
-    end_year: 2024
+    end_year: 2026
 
 raw:
   output_policy: overwrite

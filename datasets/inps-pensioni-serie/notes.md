@@ -27,3 +27,4 @@
 - I tre mart (`categoria`, `tipogest`, `regione`) sono viste diverse per dimensione: non sommarli.
 - Righe con misure NULL (138 su 3602) presenti nello snapshot: leggerle come mancanti, non come zero.
 - Il 2026 è parziale (serie vigenti) e il 2025 è l'ultimo anno delle liquidate: attenzione al confronto tra anni.
+- 6 righe del clean hanno `anno` NULL (totali pluriennali, es. 552.256.519 pensioni vigenti): non sommarle al clean; i mart filtrano sesso e misura.

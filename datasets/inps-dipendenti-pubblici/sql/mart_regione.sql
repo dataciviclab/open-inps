@@ -11,3 +11,4 @@ SELECT
 FROM clean_input
 WHERE dimensione = 'anno_regione'
   AND (regione IS NULL OR regione NOT LIKE '%Totale%')
+  AND (tipo_ente IS NULL OR tipo_ente NOT LIKE '%Totale%')

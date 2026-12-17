@@ -26,3 +26,4 @@
 - Le etichette NACE del backend non sono una chiave stabile (accenti, spazi, Rev.2 vs Rev.2.1): il clean mappa a `settore_codice`/`settore_nace` con catch-all `Z`/`Altre attivita`; `settore_label_api` conserva l'etichetta originale.
 - `flusso` distingue assunzioni e cessazioni; `tipo_flusso` è la tipologia contrattuale; non sommare tipologie diverse senza filtro.
 - Alcune righe hanno `anno` NULL (32) o `n_rapporti` NULL (472): leggerle come mancanti, non come zero.
+- 32 righe del clean hanno `anno` NULL (aggregati pluriennali, es. `Z`/`Altre attivita`): non sommarle al clean; i mart filtrano i totali di dimensione.

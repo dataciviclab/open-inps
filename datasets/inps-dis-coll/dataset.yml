@@ -6,11 +6,11 @@ dataset:
   source_id: "inps"
   tags: [welfare, inps, dis-coll, disoccupazione, parasubordinati]
   category: welfare-lavoro
-  description: "DIS-COLL nazionale per sesso: beneficiari (397) e trattamenti (398), 2020-2024. Complemento NASpI per co.co.co. Solo grana nazionale (tagli territoriali API non additivi)."
+  description: "DIS-COLL nazionale per sesso: beneficiari (397) e trattamenti (398), 2021-2025. Complemento NASpI per co.co.co. Solo grana nazionale (tagli territoriali API non additivi)."
   years: [2026]
   time_coverage:
-    start_year: 2020
-    end_year: 2024
+    start_year: 2021
+    end_year: 2025
 
 raw:
   output_policy: overwrite
