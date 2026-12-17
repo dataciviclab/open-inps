@@ -49,6 +49,7 @@ QUERIES = {
                 {"id": "_FREQ_SUM", "label": "_FREQ_SUM", "order": 1},
                 {"id": "tot_impSUM", "label": "tot_impSUM", "order": 2},
                 {"id": "Importo medio mensile", "label": "Importo medio mensile", "order": 3},
+                {"id": "Età media", "label": "Età media", "order": 4},
             ],
             "filters": [],
         },
@@ -135,6 +136,7 @@ QUERIES = {
             "measures": [
                 {"id": "_FREQ_SUM", "label": "_FREQ_SUM", "order": 1},
                 {"id": "Importo medio mensile", "label": "Importo medio mensile", "order": 2},
+                {"id": "Età media", "label": "Età media", "order": 3},
             ],
             "filters": [],
         },

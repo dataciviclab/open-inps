@@ -6,7 +6,7 @@
 
 ## Struttura
 
-- Clean: 389 righe, 7 colonne (`anno`, `dimensione`, `gestione`, `ramo`, `regione`, `mese`, `oretot`).
+- Clean: 385 righe, 7 colonne (`anno`, `dimensione`, `gestione`, `ramo`, `regione`, `mese`, `oretot`).
 - Mart: `mart_cig_regione` (320 righe, 4 colonne), `mart_cig_ramo` (20 righe, 3 colonne), `mart_cig_mensile` (45 righe, 3 colonne).
 
 ## Grano e chiave
@@ -18,7 +18,7 @@
 
 ## Qualità
 
-- Null nel clean: `gestione` 69, `ramo` 365, `regione` 69, `mese` 344, `oretot` 44.
+- Null nel clean: `gestione` 65, `ramo` 365, `regione` 65, `mese` 340, `oretot` 44.
 - Null in `mart_cig_regione`: `oretot` 43.
 - Null in `mart_cig_ramo`: `oretot` 1.
 

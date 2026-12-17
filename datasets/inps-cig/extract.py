@@ -56,6 +56,8 @@ QUERIES = {
         "subtotalRow": True,
         "subtotalColumn": True,
         "selections": {
+            # Ramo come colonna (aggregate=true) manda SAS in errore -320:
+            # si richiede come seconda riga, accanto all'anno.
             "rows": [
                 {
                     "id": "Anno-",
@@ -65,17 +67,16 @@ QUERIES = {
                     "hide": False,
                     "aggregate": False,
                 },
-            ],
-            "cols": [
                 {
                     "id": "Ramo",
                     "label": "Ramo",
-                    "order": 1,
+                    "order": 2,
                     "expand": "",
                     "hide": False,
-                    "aggregate": True,
+                    "aggregate": False,
                 },
             ],
+            "cols": [],
             "measures": [{"id": "oretotSUM", "label": "oretotSUM", "order": 1}],
             "filters": [],
         },
