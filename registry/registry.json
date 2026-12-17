@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-inps",
   "source_repo": "dataciviclab/open-inps",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-17",
   "gcs": {
     "clean": "year",
     "prefix": "open-inps/"
@@ -21,7 +21,7 @@
         "pensioni",
         "analisi"
       ],
-      "category": "welfare",
+      "category": "welfare-lavoro",
       "period": {
         "start": 1998,
         "end": 2026
@@ -81,7 +81,7 @@
         "assegno-unico",
         "famiglia"
       ],
-      "category": "welfare",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2022,
         "end": 2024
@@ -151,7 +151,7 @@
         "spese",
         "gias"
       ],
-      "category": "bilancio",
+      "category": "finanza-pubblica",
       "period": {
         "start": 2022,
         "end": 2024
@@ -207,7 +207,7 @@
         "entrate",
         "spese"
       ],
-      "category": "bilancio",
+      "category": "finanza-pubblica",
       "period": {
         "start": 2023,
         "end": 2024
@@ -303,7 +303,7 @@
         "missioni",
         "welfare"
       ],
-      "category": "bilancio",
+      "category": "finanza-pubblica",
       "period": {
         "start": 2022,
         "end": 2024
@@ -374,7 +374,7 @@
         "cassa-integrazione",
         "ammortizzatori"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2023,
         "end": 2026
@@ -444,7 +444,7 @@
         "pubblico",
         "dipendenti-pubblici"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2022,
         "end": 2026
@@ -518,7 +518,7 @@
         "disoccupazione",
         "parasubordinati"
       ],
-      "category": "welfare",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2020,
         "end": 2024
@@ -590,7 +590,7 @@
         "nace",
         "mercato-lavoro"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2014,
         "end": 2026
@@ -679,7 +679,7 @@
         "assistenza",
         "disabilita"
       ],
-      "category": "welfare",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2002,
         "end": 2026
@@ -765,7 +765,7 @@
         "retribuzioni",
         "pa"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2014,
         "end": 2024
@@ -861,7 +861,7 @@
         "settimane",
         "mercato-lavoro"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2014,
         "end": 2024
@@ -952,7 +952,7 @@
         "disoccupazione",
         "politiche-passive"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2020,
         "end": 2024
@@ -1027,7 +1027,7 @@
         "flussi",
         "trimestrale"
       ],
-      "category": "pensioni",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2021,
         "end": 2026
@@ -1117,7 +1117,7 @@
         "previdenza",
         "welfare"
       ],
-      "category": "pensioni",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2021,
         "end": 2025
@@ -1185,7 +1185,7 @@
         "previdenza",
         "serie-storica"
       ],
-      "category": "pensioni",
+      "category": "welfare-lavoro",
       "period": {
         "start": 1997,
         "end": 2026
@@ -1269,7 +1269,7 @@
         "previdenza",
         "welfare"
       ],
-      "category": "pensioni",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2022,
         "end": 2026
@@ -1324,6 +1324,11 @@
           "name": "importo_medio_mensile_eur",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "eta_media",
+          "type": "DOUBLE",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1348,7 +1353,7 @@
         "cessazioni",
         "mercato-lavoro"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2014,
         "end": 2026
@@ -1423,7 +1428,7 @@
         "assunzioni",
         "mercato-lavoro"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2014,
         "end": 2026
@@ -1499,7 +1504,7 @@
         "pdc",
         "reddito-cittadinanza"
       ],
-      "category": "welfare",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2019,
         "end": 2023
@@ -1585,7 +1590,7 @@
         "redditi",
         "privato"
       ],
-      "category": "lavoro",
+      "category": "welfare-lavoro",
       "period": {
         "start": 2014,
         "end": 2025
@@ -1685,441 +1690,769 @@
       "dataset": "inps_analisi",
       "table": "mart_benchmark",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "inps_analisi__mart_lifecycle",
       "dataset": "inps_analisi",
       "table": "mart_lifecycle",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "metrica",
+        "sesso"
+      ]
     },
     {
       "slug": "inps_analisi__mart_nazionale",
       "dataset": "inps_analisi",
       "table": "mart_nazionale",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "metrica",
+        "sesso"
+      ]
     },
     {
       "slug": "inps_analisi__mart_territoriale",
       "dataset": "inps_analisi",
       "table": "mart_territoriale",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "metrica",
+        "sesso",
+        "regione"
+      ]
     },
     {
       "slug": "inps_assegno_unico__mart_au_isee",
       "dataset": "inps_assegno_unico",
       "table": "mart_au_isee",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "fascia_isee"
+      ]
     },
     {
       "slug": "inps_assegno_unico__mart_au_regione",
       "dataset": "inps_assegno_unico",
       "table": "mart_au_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione"
+      ]
     },
     {
       "slug": "inps_bilancio_ce__mart_ce_aggregati",
       "dataset": "inps_bilancio_ce",
       "table": "mart_ce_aggregati",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "voce"
+      ]
     },
     {
       "slug": "inps_bilancio_ce__mart_ce_confronto_fonti",
       "dataset": "inps_bilancio_ce",
       "table": "mart_ce_confronto_fonti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "voce",
+        "importo_generale_eur",
+        "importo_gias_eur"
+      ]
     },
     {
       "slug": "inps_bilancio_ce__mart_ce_voci",
       "dataset": "inps_bilancio_ce",
       "table": "mart_ce_voci",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "fonte",
+        "voce",
+        "importo_eur"
+      ]
     },
     {
       "slug": "inps_bilancio_gestionale__mart_rg_contributi_lavoratori",
       "dataset": "inps_bilancio_gestionale",
       "table": "mart_rg_contributi_lavoratori",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice"
+      ]
     },
     {
       "slug": "inps_bilancio_gestionale__mart_rg_incentivi",
       "dataset": "inps_bilancio_gestionale",
       "table": "mart_rg_incentivi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice"
+      ]
     },
     {
       "slug": "inps_bilancio_gestionale__mart_rg_top_entrate",
       "dataset": "inps_bilancio_gestionale",
       "table": "mart_rg_top_entrate",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice"
+      ]
     },
     {
       "slug": "inps_bilancio_gestionale__mart_rg_top_uscite",
       "dataset": "inps_bilancio_gestionale",
       "table": "mart_rg_top_uscite",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice"
+      ]
     },
     {
       "slug": "inps_bilancio_missioni__mart_bilancio_confronto",
       "dataset": "inps_bilancio_missioni",
       "table": "mart_bilancio_confronto",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "missione"
+      ]
     },
     {
       "slug": "inps_bilancio_missioni__mart_bilancio_missioni",
       "dataset": "inps_bilancio_missioni",
       "table": "mart_bilancio_missioni",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "missione"
+      ]
     },
     {
       "slug": "inps_bilancio_missioni__mart_bilancio_prestazioni",
       "dataset": "inps_bilancio_missioni",
       "table": "mart_bilancio_prestazioni",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "missione",
+        "programma",
+        "gruppo_cofog",
+        "prestazione"
+      ]
     },
     {
       "slug": "inps_cig__mart_cig_mensile",
       "dataset": "inps_cig",
       "table": "mart_cig_mensile",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "mese"
+      ]
     },
     {
       "slug": "inps_cig__mart_cig_ramo",
       "dataset": "inps_cig",
       "table": "mart_cig_ramo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "ramo"
+      ]
     },
     {
       "slug": "inps_cig__mart_cig_regione",
       "dataset": "inps_cig",
       "table": "mart_cig_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione",
+        "gestione"
+      ]
     },
     {
       "slug": "inps_dipendenti_pubblici__mart_dp_forma_giuridica",
       "dataset": "inps_dipendenti_pubblici",
       "table": "mart_dp_forma_giuridica",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "forma_giuridica",
+        "n_enti",
+        "retribuzione_totale"
+      ]
     },
     {
       "slug": "inps_dipendenti_pubblici__mart_dp_regione",
       "dataset": "inps_dipendenti_pubblici",
       "table": "mart_dp_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione",
+        "tipo_ente"
+      ]
     },
     {
       "slug": "inps_dis_coll__mart_dis_coll_nazionale",
       "dataset": "inps_dis_coll",
       "table": "mart_dis_coll_nazionale",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "tipo_dato",
+        "sesso"
+      ]
     },
     {
       "slug": "inps_flussi_settore__mart_flussi_settore",
       "dataset": "inps_flussi_settore",
       "table": "mart_flussi_settore",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "flusso",
+        "nace_class",
+        "sesso",
+        "settore_codice",
+        "settore_nace",
+        "tipo_flusso"
+      ]
     },
     {
       "slug": "inps_flussi_settore__mart_flussi_settore_regione",
       "dataset": "inps_flussi_settore",
       "table": "mart_flussi_settore_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "flusso",
+        "nace_class",
+        "settore_codice",
+        "settore_nace",
+        "regione"
+      ]
     },
     {
       "slug": "inps_invalidi_civili__mart_invalidi_categoria",
       "dataset": "inps_invalidi_civili",
       "table": "mart_invalidi_categoria",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "categoria",
+        "sottocategoria",
+        "sesso"
+      ]
     },
     {
       "slug": "inps_invalidi_civili__mart_invalidi_eta",
       "dataset": "inps_invalidi_civili",
       "table": "mart_invalidi_eta",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "classe_eta",
+        "sesso"
+      ]
     },
     {
       "slug": "inps_invalidi_civili__mart_invalidi_regione",
       "dataset": "inps_invalidi_civili",
       "table": "mart_invalidi_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione",
+        "sesso"
+      ]
     },
     {
       "slug": "inps_invalidi_civili__mart_invalidi_serie",
       "dataset": "inps_invalidi_civili",
       "table": "mart_invalidi_serie",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "tipo_prestazione",
+        "sesso"
+      ]
     },
     {
       "slug": "inps_lavoratori_pubblici__mart_lavoratori_pa_eta",
       "dataset": "inps_lavoratori_pubblici",
       "table": "mart_lavoratori_pa_eta",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "gruppo_contrattuale",
+        "classe_eta"
+      ]
     },
     {
       "slug": "inps_lavoratori_pubblici__mart_lavoratori_pa_gruppo",
       "dataset": "inps_lavoratori_pubblici",
       "table": "mart_lavoratori_pa_gruppo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "gruppo_contrattuale"
+      ]
     },
     {
       "slug": "inps_lavoratori_pubblici__mart_lavoratori_pa_regione",
       "dataset": "inps_lavoratori_pubblici",
       "table": "mart_lavoratori_pa_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "gruppo_contrattuale",
+        "regione"
+      ]
     },
     {
       "slug": "inps_lavoratori_pubblici__mart_lavoratori_pa_tipo_contratto",
       "dataset": "inps_lavoratori_pubblici",
       "table": "mart_lavoratori_pa_tipo_contratto",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "gruppo_contrattuale",
+        "tipo_contratto"
+      ]
     },
     {
       "slug": "inps_lavoratori_redditi__mart_lavoratori_redditi_cittadinanza",
       "dataset": "inps_lavoratori_redditi",
       "table": "mart_lavoratori_redditi_cittadinanza",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "cittadinanza"
+      ]
     },
     {
       "slug": "inps_lavoratori_redditi__mart_lavoratori_redditi_eta",
       "dataset": "inps_lavoratori_redditi",
       "table": "mart_lavoratori_redditi_eta",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "classe_eta"
+      ]
     },
     {
       "slug": "inps_lavoratori_redditi__mart_lavoratori_redditi_posizione",
       "dataset": "inps_lavoratori_redditi",
       "table": "mart_lavoratori_redditi_posizione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "posizione_prevalente"
+      ]
     },
     {
       "slug": "inps_lavoratori_redditi__mart_lavoratori_redditi_regione",
       "dataset": "inps_lavoratori_redditi",
       "table": "mart_lavoratori_redditi_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "regione"
+      ]
     },
     {
       "slug": "inps_naspi__mart_naspi_durata",
       "dataset": "inps_naspi",
       "table": "mart_naspi_durata",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "durata_mesi"
+      ]
     },
     {
       "slug": "inps_naspi__mart_naspi_eta",
       "dataset": "inps_naspi",
       "table": "mart_naspi_eta",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "classe_eta"
+      ]
     },
     {
       "slug": "inps_naspi__mart_naspi_regione",
       "dataset": "inps_naspi",
       "table": "mart_naspi_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "regione"
+      ]
     },
     {
       "slug": "inps_pensionamento_flussi__mart_pensionamento_categoria",
       "dataset": "inps_pensionamento_flussi",
       "table": "mart_pensionamento_categoria",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "trimestre",
+        "sesso",
+        "categoria"
+      ]
     },
     {
       "slug": "inps_pensionamento_flussi__mart_pensionamento_gestione",
       "dataset": "inps_pensionamento_flussi",
       "table": "mart_pensionamento_gestione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "trimestre",
+        "sesso",
+        "gestione"
+      ]
     },
     {
       "slug": "inps_pensionamento_flussi__mart_pensionamento_regione",
       "dataset": "inps_pensionamento_flussi",
       "table": "mart_pensionamento_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "trimestre",
+        "sesso",
+        "regione"
+      ]
     },
     {
       "slug": "inps_pensioni_liquidate__mart_liquidate_importo",
       "dataset": "inps_pensioni_liquidate",
       "table": "mart_liquidate_importo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "chiave"
+      ]
     },
     {
       "slug": "inps_pensioni_liquidate__mart_liquidate_regione",
       "dataset": "inps_pensioni_liquidate",
       "table": "mart_liquidate_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "chiave"
+      ]
     },
     {
       "slug": "inps_pensioni_serie__mart_pensioni_serie_categoria",
       "dataset": "inps_pensioni_serie",
       "table": "mart_pensioni_serie_categoria",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "tipo_pensione",
+        "sesso",
+        "categoria"
+      ]
     },
     {
       "slug": "inps_pensioni_serie__mart_pensioni_serie_regione",
       "dataset": "inps_pensioni_serie",
       "table": "mart_pensioni_serie_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "tipo_pensione",
+        "sesso",
+        "regione"
+      ]
     },
     {
       "slug": "inps_pensioni_serie__mart_pensioni_serie_tipogest",
       "dataset": "inps_pensioni_serie",
       "table": "mart_pensioni_serie_tipogest",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "tipo_pensione",
+        "sesso",
+        "tipo_gestione"
+      ]
     },
     {
       "slug": "inps_pensioni_vigenti__mart_vigenti_eta",
       "dataset": "inps_pensioni_vigenti",
       "table": "mart_vigenti_eta",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "chiave"
+      ]
     },
     {
       "slug": "inps_pensioni_vigenti__mart_vigenti_importo",
       "dataset": "inps_pensioni_vigenti",
       "table": "mart_vigenti_importo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "chiave"
+      ]
     },
     {
       "slug": "inps_pensioni_vigenti__mart_vigenti_regione",
       "dataset": "inps_pensioni_vigenti",
       "table": "mart_vigenti_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "chiave"
+      ]
     },
     {
       "slug": "inps_rapporti_cessazioni__mart_cessazioni_motivo",
       "dataset": "inps_rapporti_cessazioni",
       "table": "mart_cessazioni_motivo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "regione",
+        "motivo_cessazione"
+      ]
     },
     {
       "slug": "inps_rapporti_cessazioni__mart_cessazioni_provincia",
       "dataset": "inps_rapporti_cessazioni",
       "table": "mart_cessazioni_provincia",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "provincia",
+        "tipo_cessazione"
+      ]
     },
     {
       "slug": "inps_rapporti_cessazioni__mart_cessazioni_regione",
       "dataset": "inps_rapporti_cessazioni",
       "table": "mart_cessazioni_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "regione",
+        "tipo_cessazione"
+      ]
     },
     {
       "slug": "inps_rapporti_lavoro__mart_rapporti_eta",
       "dataset": "inps_rapporti_lavoro",
       "table": "mart_rapporti_eta",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "classe_eta"
+      ]
     },
     {
       "slug": "inps_rapporti_lavoro__mart_rapporti_provincia",
       "dataset": "inps_rapporti_lavoro",
       "table": "mart_rapporti_provincia",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "provincia"
+      ]
     },
     {
       "slug": "inps_rapporti_lavoro__mart_rapporti_regione",
       "dataset": "inps_rapporti_lavoro",
       "table": "mart_rapporti_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "sesso",
+        "regione",
+        "tipo_rapporto"
+      ]
     },
     {
       "slug": "inps_rdc_pdc__mart_rdc_pdc_componenti",
       "dataset": "inps_rdc_pdc",
       "table": "mart_rdc_pdc_componenti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "misura",
+        "componenti_nucleo"
+      ]
     },
     {
       "slug": "inps_rdc_pdc__mart_rdc_pdc_fragili",
       "dataset": "inps_rdc_pdc",
       "table": "mart_rdc_pdc_fragili",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "misura",
+        "con_disabili",
+        "con_minori"
+      ]
     },
     {
       "slug": "inps_rdc_pdc__mart_rdc_pdc_nazionale",
       "dataset": "inps_rdc_pdc",
       "table": "mart_rdc_pdc_nazionale",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "misura"
+      ]
     },
     {
       "slug": "inps_rdc_pdc__mart_rdc_pdc_regione",
       "dataset": "inps_rdc_pdc",
       "table": "mart_rdc_pdc_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "misura",
+        "regione"
+      ]
     },
     {
       "slug": "inps_retribuzioni__mart_retribuzioni_eta",
       "dataset": "inps_retribuzioni",
       "table": "mart_retribuzioni_eta",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "fonte",
+        "sesso",
+        "classe_eta"
+      ]
     },
     {
       "slug": "inps_retribuzioni__mart_retribuzioni_regione",
       "dataset": "inps_retribuzioni",
       "table": "mart_retribuzioni_regione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "fonte",
+        "sesso",
+        "regione"
+      ]
     },
     {
       "slug": "inps_retribuzioni__mart_retribuzioni_settore",
       "dataset": "inps_retribuzioni",
       "table": "mart_retribuzioni_settore",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "fonte",
+        "settore_codice",
+        "settore_nace",
+        "settore_label"
+      ]
     }
   ],
   "checks": [],
