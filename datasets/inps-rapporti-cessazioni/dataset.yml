@@ -5,7 +5,7 @@ dataset:
   name: "inps_rapporti_cessazioni"
   source_id: "inps"
   tags: [lavoro, inps, cessazioni, mercato-lavoro]
-  category: lavoro
+  category: welfare-lavoro
   description: "Cessazioni di rapporti di lavoro per provincia: tipologia e motivo, per sesso e eta (obs 490, 2014-2026)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,19 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, sesso, n_cessazioni]
+  required_columns:
+    - anno
+    - dimensione
+    - sesso
+    - tipo_cessazione
+    - motivo_cessazione
+    - regione
+    - provincia
+    - n_cessazioni
   validate:
     min_rows: 1000
+    not_null: [anno, dimensione, sesso]
+    primary_key: [anno, dimensione, sesso, tipo_cessazione, motivo_cessazione, regione, provincia]
 
 mart:
   tables:
@@ -43,13 +53,26 @@ mart:
       sql: "sql/mart_provincia.sql"
     - name: "mart_cessazioni_motivo"
       sql: "sql/mart_motivo.sql"
-  required_tables: [mart_cessazioni_regione, mart_cessazioni_provincia]
+  required_tables:
+    - mart_cessazioni_regione
+    - mart_cessazioni_provincia
+    - mart_cessazioni_motivo
   validate:
     table_rules:
       mart_cessazioni_regione:
         min_rows: 100
+        required_columns: [anno, sesso, regione, tipo_cessazione, n_cessazioni]
+        primary_key: [anno, sesso, regione, tipo_cessazione]
+        not_null: [anno, sesso, regione, tipo_cessazione]
       mart_cessazioni_provincia:
         min_rows: 100
+        required_columns: [anno, sesso, provincia, tipo_cessazione, n_cessazioni]
+        primary_key: [anno, sesso, provincia, tipo_cessazione]
+        not_null: [anno, sesso, provincia, tipo_cessazione]
+      mart_cessazioni_motivo:
+        required_columns: [anno, sesso, regione, motivo_cessazione, n_cessazioni]
+        primary_key: [anno, sesso, regione, motivo_cessazione]
+        not_null: [anno, sesso, regione, motivo_cessazione]
 
 validation:
   fail_on_error: true

@@ -5,7 +5,7 @@ dataset:
   name: "inps_pensionamento_flussi"
   source_id: "inps"
   tags: [pensioni, inps, pensionamento, flussi, trimestrale]
-  category: pensioni
+  category: welfare-lavoro
   description: "Flussi trimestrali di pensionamento per anno decorrenza 2021-2026: regione, gestione e categoria (obs 475)."
   years: [2026]
   time_coverage:
@@ -32,10 +32,22 @@ clean:
     header: true
     encoding: "utf-8"
     all_varchar: true
-  required_columns: [anno, trimestre, n_pensioni, eta_media_decorrenza, is_totale]
+  required_columns:
+    - anno
+    - dimensione
+    - trimestre
+    - sesso
+    - regione
+    - gestione
+    - categoria
+    - n_pensioni
+    - eta_media_decorrenza
+    - importo_medio_decorrenza_eur
+    - is_totale
   validate:
     min_rows: 500
-    not_null: [eta_media_decorrenza]
+    not_null: [eta_media_decorrenza, anno, dimensione, trimestre, sesso, is_totale]
+    primary_key: [anno, dimensione, trimestre, sesso, regione, gestione, categoria, is_totale]
 
 mart:
   tables:
@@ -48,12 +60,23 @@ mart:
   required_tables:
     - mart_pensionamento_regione
     - mart_pensionamento_gestione
+    - mart_pensionamento_categoria
   validate:
     table_rules:
       mart_pensionamento_regione:
         min_rows: 500
+        required_columns: [anno, trimestre, sesso, regione, n_pensioni, eta_media_decorrenza, importo_medio_decorrenza_eur]
+        primary_key: [anno, trimestre, sesso, regione]
+        not_null: [anno, trimestre, sesso, regione]
       mart_pensionamento_gestione:
         min_rows: 100
+        required_columns: [anno, trimestre, sesso, gestione, n_pensioni, eta_media_decorrenza, importo_medio_decorrenza_eur]
+        primary_key: [anno, trimestre, sesso, gestione]
+        not_null: [anno, trimestre, sesso, gestione]
+      mart_pensionamento_categoria:
+        required_columns: [anno, trimestre, sesso, categoria, n_pensioni, eta_media_decorrenza, importo_medio_decorrenza_eur]
+        primary_key: [anno, trimestre, sesso, categoria]
+        not_null: [anno, trimestre, sesso, categoria]
 
 validation:
   fail_on_error: true

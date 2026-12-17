@@ -5,7 +5,7 @@ dataset:
   name: "inps_flussi_settore"
   source_id: "inps"
   tags: [lavoro, inps, settore, nace, mercato-lavoro]
-  category: lavoro
+  category: welfare-lavoro
   description: "Assunzioni e cessazioni per settore NACE Rev.2/2.1: nazionale e regionale (obs 407/406/528/530, 2014-2026)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,22 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, flusso, settore_codice, n_rapporti]
+  required_columns:
+    - anno
+    - dimensione
+    - flusso
+    - nace_class
+    - sesso
+    - settore_codice
+    - settore_nace
+    - settore_label_api
+    - regione
+    - tipo_flusso
+    - n_rapporti
   validate:
     min_rows: 1000
+    not_null: [dimensione, flusso, nace_class]
+    primary_key: [anno, dimensione, flusso, nace_class, sesso, settore_label_api, regione, tipo_flusso]
 
 mart:
   tables:
@@ -41,13 +54,21 @@ mart:
       sql: "sql/mart_nazionale.sql"
     - name: "mart_flussi_settore_regione"
       sql: "sql/mart_regione.sql"
-  required_tables: [mart_flussi_settore, mart_flussi_settore_regione]
+  required_tables:
+    - mart_flussi_settore
+    - mart_flussi_settore_regione
   validate:
     table_rules:
       mart_flussi_settore:
         min_rows: 500
+        required_columns: [anno, flusso, nace_class, sesso, settore_codice, settore_nace, tipo_flusso, n_rapporti]
+        primary_key: [anno, flusso, nace_class, sesso, settore_codice, settore_nace, tipo_flusso]
+        not_null: [anno, flusso, nace_class, sesso, settore_codice, settore_nace, tipo_flusso]
       mart_flussi_settore_regione:
         min_rows: 500
+        required_columns: [anno, flusso, nace_class, settore_codice, settore_nace, regione, n_rapporti]
+        primary_key: [anno, flusso, nace_class, settore_codice, settore_nace, regione]
+        not_null: [anno, flusso, nace_class, settore_codice, settore_nace, regione]
 
 validation:
   fail_on_error: true

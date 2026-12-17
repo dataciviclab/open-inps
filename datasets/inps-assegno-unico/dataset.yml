@@ -5,12 +5,12 @@ dataset:
   name: "inps_assegno_unico"
   source_id: "inps"
   tags: [welfare, inps, assegno-unico, famiglia]
-  category: welfare
-  description: "Assegno Unico Universale: figli e nuclei beneficiari per regione, ISEE, disabilità (2022-2024)."
+  category: welfare-lavoro
+  description: "Assegno Unico Universale: figli e nuclei beneficiari per regione, ISEE, disabilità (2022-2026)."
   years: [2026]
   time_coverage:
     start_year: 2022
-    end_year: 2024
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -31,9 +31,18 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, n_figli]
+  required_columns:
+    - anno
+    - dimensione
+    - regione
+    - fascia_isee
+    - n_figli
+    - importo_medio_figlio
+    - importo_medio_nucleo
   validate:
     min_rows: 50
+    not_null: [anno, dimensione]
+    primary_key: [anno, dimensione, regione, fascia_isee]
 
 mart:
   tables:
@@ -41,11 +50,20 @@ mart:
       sql: "sql/mart_regione.sql"
     - name: "mart_au_isee"
       sql: "sql/mart_isee.sql"
-  required_tables: [mart_au_regione]
+  required_tables:
+    - mart_au_regione
+    - mart_au_isee
   validate:
     table_rules:
       mart_au_regione:
         min_rows: 50
+        required_columns: [anno, regione, n_figli, importo_medio_figlio]
+        primary_key: [anno, regione]
+        not_null: [anno, regione]
+      mart_au_isee:
+        required_columns: [anno, fascia_isee, n_figli, importo_medio_figlio]
+        primary_key: [anno, fascia_isee]
+        not_null: [anno, fascia_isee]
 
 validation:
   fail_on_error: true

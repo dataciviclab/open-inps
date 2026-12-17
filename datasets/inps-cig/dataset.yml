@@ -5,7 +5,7 @@ dataset:
   name: "inps_cig"
   source_id: "inps"
   tags: [lavoro, inps, cig, cassa-integrazione, ammortizzatori]
-  category: lavoro
+  category: welfare-lavoro
   description: "CIG ore autorizzate per gestione, ramo, settore, regione (2023-2026)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,18 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, oretot]
+  required_columns:
+    - anno
+    - dimensione
+    - gestione
+    - ramo
+    - regione
+    - mese
+    - oretot
   validate:
     min_rows: 100
+    not_null: [anno, dimensione]
+    primary_key: [anno, dimensione, gestione, ramo, regione, mese]
 
 mart:
   tables:
@@ -43,11 +52,25 @@ mart:
       sql: "sql/mart_ramo.sql"
     - name: "mart_cig_mensile"
       sql: "sql/mart_mensile.sql"
-  required_tables: [mart_cig_regione]
+  required_tables:
+    - mart_cig_regione
+    - mart_cig_ramo
+    - mart_cig_mensile
   validate:
     table_rules:
       mart_cig_regione:
         min_rows: 50
+        required_columns: [anno, regione, gestione, oretot]
+        primary_key: [anno, regione, gestione]
+        not_null: [anno, regione, gestione]
+      mart_cig_ramo:
+        required_columns: [anno, ramo, oretot]
+        primary_key: [anno, ramo]
+        not_null: [anno, ramo]
+      mart_cig_mensile:
+        required_columns: [anno, mese, oretot]
+        primary_key: [anno, mese]
+        not_null: [anno, mese]
 
 validation:
   fail_on_error: true

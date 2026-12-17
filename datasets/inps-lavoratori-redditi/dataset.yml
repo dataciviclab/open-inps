@@ -5,7 +5,7 @@ dataset:
   name: "inps_lavoratori_redditi"
   source_id: "inps"
   tags: [lavoro, redditi, inps, settimane, mercato-lavoro]
-  category: lavoro
+  category: welfare-lavoro
   description: "Lavoratori, redditi da lavoro e settimane lavorate per posizione prevalente, regione, età e cittadinanza (obs 465, 2014-2024)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,22 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, n_lavoratori, reddito_cumulato]
+  required_columns:
+    - anno
+    - dimensione
+    - sesso
+    - posizione_prevalente
+    - regione
+    - classe_eta
+    - cittadinanza
+    - stato_pensionato
+    - n_lavoratori
+    - reddito_cumulato
+    - settimane_lavorate
   validate:
     min_rows: 500
+    not_null: [dimensione]
+    primary_key: [anno, dimensione, sesso, posizione_prevalente, regione, classe_eta, cittadinanza, stato_pensionato]
 
 mart:
   tables:
@@ -48,12 +61,28 @@ mart:
   required_tables:
     - mart_lavoratori_redditi_posizione
     - mart_lavoratori_redditi_regione
+    - mart_lavoratori_redditi_eta
+    - mart_lavoratori_redditi_cittadinanza
   validate:
     table_rules:
       mart_lavoratori_redditi_posizione:
         min_rows: 100
+        required_columns: [anno, sesso, posizione_prevalente, n_lavoratori, reddito_cumulato, settimane_lavorate]
+        primary_key: [anno, sesso, posizione_prevalente]
+        not_null: [anno, sesso, posizione_prevalente]
       mart_lavoratori_redditi_regione:
         min_rows: 200
+        required_columns: [anno, sesso, regione, n_lavoratori, reddito_cumulato, settimane_lavorate]
+        primary_key: [anno, sesso, regione]
+        not_null: [anno, sesso, regione]
+      mart_lavoratori_redditi_eta:
+        required_columns: [anno, sesso, classe_eta, n_lavoratori, reddito_cumulato, settimane_lavorate]
+        primary_key: [anno, sesso, classe_eta]
+        not_null: [anno, sesso, classe_eta]
+      mart_lavoratori_redditi_cittadinanza:
+        required_columns: [anno, sesso, cittadinanza, n_lavoratori, reddito_cumulato, settimane_lavorate]
+        primary_key: [anno, sesso, cittadinanza]
+        not_null: [anno, sesso, cittadinanza]
 
 validation:
   fail_on_error: true

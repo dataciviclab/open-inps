@@ -5,7 +5,7 @@ dataset:
   name: "inps_bilancio_gestionale"
   source_id: "inps"
   tags: [bilancio, inps, rendiconto, gestionale, contributi, entrate, spese]
-  category: bilancio
+  category: finanza-pubblica
   description: "Rendiconto gestionale INPS (entrate e uscite per capitolo) da open data 2023-2024: accertato/impegnato, previsioni e residui. Include la vista incentivi per capitolo (famiglia di agevolazione)."
   years: [2026]
   time_coverage:
@@ -65,9 +65,23 @@ clean:
     header: true
     encoding: "cp1252"
     delim: ";"
-  required_columns: [anno, tipo, codice, denominazione, importo_esercizio_eur]
+  required_columns:
+    - anno
+    - tipo
+    - codice
+    - denominazione
+    - previsioni_iniziali_eur
+    - previsioni_definitive_eur
+    - importo_esercizio_eur
+    - residui_iniziali_eur
+    - residui_totali_eur
+    - previsioni_cassa_eur
+    - incassi_pagamenti_eur
+    - residui_finali_eur
   validate:
     min_rows: 800
+    not_null: [anno, tipo, codice]
+    primary_key: [anno, tipo, codice]
 
 mart:
   tables:
@@ -88,12 +102,24 @@ mart:
     table_rules:
       mart_rg_top_entrate:
         min_rows: 20
+        required_columns: [anno, codice, denominazione, previsioni_definitive_eur, importo_esercizio_eur, scarto_previsionale_eur, residui_finali_eur]
+        primary_key: [anno, codice]
+        not_null: [anno, codice]
       mart_rg_top_uscite:
         min_rows: 20
+        required_columns: [anno, codice, denominazione, previsioni_definitive_eur, importo_esercizio_eur, scarto_previsionale_eur, residui_finali_eur]
+        primary_key: [anno, codice]
+        not_null: [anno, codice]
       mart_rg_contributi_lavoratori:
         min_rows: 5
+        required_columns: [anno, codice, denominazione, importo_esercizio_eur, previsioni_definitive_eur, scarto_previsionale_eur]
+        primary_key: [anno, codice]
+        not_null: [anno, codice]
       mart_rg_incentivi:
         min_rows: 90
+        required_columns: [anno, codice, denominazione, famiglia, importo_esercizio_eur, previsioni_definitive_eur, scarto_previsionale_eur]
+        primary_key: [anno, codice]
+        not_null: [anno, codice]
 
 validation:
   fail_on_error: true

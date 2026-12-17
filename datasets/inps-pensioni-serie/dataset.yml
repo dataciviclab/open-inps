@@ -5,7 +5,7 @@ dataset:
   name: "inps_pensioni_serie"
   source_id: "inps"
   tags: [pensioni, inps, previdenza, serie-storica]
-  category: pensioni
+  category: welfare-lavoro
   description: "Serie storica pensioni INPS: vigenti 1998-2026 e liquidate 1997-2025, per sesso, categoria, gestione e regione (obs 390+376)."
   years: [2026]
   time_coverage:
@@ -31,9 +31,21 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, tipo_pensione, n_pensioni]
+  required_columns:
+    - anno
+    - dimensione
+    - tipo_pensione
+    - sesso
+    - categoria
+    - tipo_gestione
+    - regione
+    - n_pensioni
+    - importo_medio_mensile_eur
+    - eta_media
   validate:
     min_rows: 1000
+    not_null: [dimensione, tipo_pensione]
+    primary_key: [anno, dimensione, tipo_pensione, sesso, categoria, tipo_gestione, regione]
 
 mart:
   tables:
@@ -45,13 +57,24 @@ mart:
       sql: "sql/mart_regione.sql"
   required_tables:
     - mart_pensioni_serie_categoria
+    - mart_pensioni_serie_tipogest
     - mart_pensioni_serie_regione
   validate:
     table_rules:
       mart_pensioni_serie_categoria:
         min_rows: 200
+        required_columns: [anno, tipo_pensione, sesso, categoria, n_pensioni, importo_medio_mensile_eur, eta_media]
+        primary_key: [anno, tipo_pensione, sesso, categoria]
+        not_null: [anno, tipo_pensione, sesso, categoria]
+      mart_pensioni_serie_tipogest:
+        required_columns: [anno, tipo_pensione, sesso, tipo_gestione, n_pensioni, importo_medio_mensile_eur]
+        primary_key: [anno, tipo_pensione, sesso, tipo_gestione]
+        not_null: [anno, tipo_pensione, sesso, tipo_gestione]
       mart_pensioni_serie_regione:
         min_rows: 500
+        required_columns: [anno, tipo_pensione, sesso, regione, n_pensioni, importo_medio_mensile_eur]
+        primary_key: [anno, tipo_pensione, sesso, regione]
+        not_null: [anno, tipo_pensione, sesso, regione]
 
 validation:
   fail_on_error: true

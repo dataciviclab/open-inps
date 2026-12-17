@@ -5,7 +5,7 @@ dataset:
   name: "inps_rdc_pdc"
   source_id: "inps"
   tags: [welfare, inps, rdc, pdc, reddito-cittadinanza]
-  category: welfare
+  category: welfare-lavoro
   description: "Nuclei beneficiari RdC/PdC con almeno una mensilità (obs 452, 2019-2023): misura, regione, componenti, disabili e minori."
   years: [2026]
   time_coverage:
@@ -31,9 +31,21 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [anno, misura, n_nuclei]
+  required_columns:
+    - anno
+    - dimensione
+    - misura
+    - regione
+    - componenti_nucleo
+    - con_disabili
+    - con_minori
+    - n_nuclei
+    - n_componenti
+    - importo_medio_mensile_eur
   validate:
     min_rows: 200
+    not_null: [dimensione]
+    primary_key: [anno, dimensione, misura, regione, componenti_nucleo, con_disabili, con_minori]
 
 mart:
   tables:
@@ -48,12 +60,28 @@ mart:
   required_tables:
     - mart_rdc_pdc_nazionale
     - mart_rdc_pdc_regione
+    - mart_rdc_pdc_componenti
+    - mart_rdc_pdc_fragili
   validate:
     table_rules:
       mart_rdc_pdc_nazionale:
         min_rows: 8
+        required_columns: [anno, misura, n_nuclei, n_componenti, importo_medio_mensile_eur]
+        primary_key: [anno, misura]
+        not_null: [anno, misura]
       mart_rdc_pdc_regione:
         min_rows: 100
+        required_columns: [anno, misura, regione, n_nuclei, n_componenti, importo_medio_mensile_eur]
+        primary_key: [anno, misura, regione]
+        not_null: [anno, misura, regione]
+      mart_rdc_pdc_componenti:
+        required_columns: [anno, misura, componenti_nucleo, n_nuclei, n_componenti, importo_medio_mensile_eur]
+        primary_key: [anno, misura, componenti_nucleo]
+        not_null: [anno, misura, componenti_nucleo]
+      mart_rdc_pdc_fragili:
+        required_columns: [anno, misura, con_disabili, con_minori, n_nuclei, n_componenti, importo_medio_mensile_eur]
+        primary_key: [anno, misura, con_disabili, con_minori]
+        not_null: [anno, misura]
 
 validation:
   fail_on_error: true

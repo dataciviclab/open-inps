@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Estrae dipendenti pubblici — obs INPS #440 (2022-2026)."""
+"""Estrae dipendenti pubblici — obs INPS #440 (2021-2025)."""
 
 import csv
 import sys

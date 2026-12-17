@@ -5,7 +5,7 @@ dataset:
   name: "inps_analisi"
   source_id: "dataciviclab_composite"
   tags: [inps, compose, welfare, lavoro, pensioni, analisi]
-  category: welfare
+  category: welfare-lavoro
   description: "Compose INPS: incrocio multi-dataset per analisi di genere, territorio, mercato del lavoro e welfare."
   years: [2026]
   time_coverage:
@@ -88,9 +88,16 @@ clean:
   read:
     source: config_only
     mode: latest
-  required_columns: [anno, metrica, sesso, valore]
+  required_columns:
+    - anno
+    - metrica
+    - sesso
+    - valore
+    - regione
   validate:
     min_rows: 200
+    not_null: [anno, metrica, sesso]
+    primary_key: [anno, metrica, sesso, regione]
 
 mart:
   tables:
@@ -102,15 +109,32 @@ mart:
       sql: "sql/mart_lifecycle.sql"
     - name: "mart_benchmark"
       sql: "sql/mart_benchmark.sql"
-  required_tables: [mart_nazionale, mart_territoriale, mart_benchmark]
+  required_tables:
+    - mart_nazionale
+    - mart_territoriale
+    - mart_lifecycle
+    - mart_benchmark
   validate:
     table_rules:
       mart_nazionale:
         min_rows: 80
+        required_columns: [anno, metrica, sesso, valore, share_pct, yoy_pct, indice_genere]
+        primary_key: [anno, metrica, sesso]
+        not_null: [anno, metrica, sesso]
       mart_territoriale:
         min_rows: 200
+        required_columns: [anno, metrica, sesso, regione, valore, share_pct, yoy_pct, indice_vs_media]
+        primary_key: [anno, metrica, sesso, regione]
+        not_null: [anno, metrica, sesso, regione]
+      mart_lifecycle:
+        required_columns: [anno, metrica, sesso, valore, indice, share_pct, valore_prec]
+        primary_key: [anno, metrica, sesso]
+        not_null: [anno, metrica, sesso]
       mart_benchmark:
         min_rows: 8
+        required_columns: [anno, rapporto_pensioni_lavoratori, rapporto_cessazioni_assunzioni_pct, rapporto_naspi_assunzioni_pct, rapporto_dis_coll_naspi_pct, turnover_pensionistico_pct, flusso_pensionamento_pct, gap_genere_assunzioni_pct, gap_genere_cessazioni_pct, gap_genere_pensioni_pct, gap_genere_naspi_pct, pensioni, pensioni_m, pensioni_f, assunzioni, assunzioni_m, assunzioni_f, cessazioni, cessazioni_m, cessazioni_f, lavoratori, lavoratori_pa, lavoratori_redditi, pensionamento, naspi, dis_coll, rdc, cig, liquidate]
+        primary_key: [anno]
+        not_null: [anno]
 
 validation:
   fail_on_error: true
