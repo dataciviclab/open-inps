@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "inps_lavoratori_pubblici"
       type: "script"
+      purpose: api_harvest
+      reason: "API Osservatori Statistici INPS obs 435: POST JSON con DSL di query, flatten e retry"
       args:
         command: "python3 extract.py raw.csv"
         output: "raw.csv"
