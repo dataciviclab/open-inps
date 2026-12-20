@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "inps_flussi_settore"
       type: "script"
+      purpose: api_harvest
+      reason: "API Osservatori Statistici INPS obs 407/406/528/530: POST JSON con DSL di query, flatten e retry"
       args:
         command: "python3 extract.py raw.csv"
         output: "raw.csv"
