@@ -28,7 +28,7 @@ concurrency:
 jobs:
   pipeline:
     if: github.event.pull_request.merged == true || github.event_name != 'pull_request'
-    uses: dataciviclab/.github/.github/workflows/pipeline-reusable.yml@main
+    uses: dataciviclab/.github/.github/workflows/pipeline-reusable.yml@canary/per-dataset
     with:
       repo-slug: "open-inps"
       run-command: "make run-all"
@@ -37,6 +37,7 @@ jobs:
       detect-paths: "datasets compose"
       sync-pattern: "per-dataset"
       install-extras: "dev,pipeline"
+      archive-raw-runs: "true"
     permissions:
       contents: write
       pull-requests: write
