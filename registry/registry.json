@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-inps",
   "source_repo": "dataciviclab/open-inps",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-29",
   "gcs": {
     "clean": "year",
     "prefix": "open-inps/"
@@ -198,7 +198,7 @@
         "inps_bilancio_ce__mart_ce_confronto_fonti"
       ],
       "last_run": {
-        "at": "2026-12-17T19:01:48.066083+00:00",
+        "at": "2026-12-29T14:59:48.582944+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
